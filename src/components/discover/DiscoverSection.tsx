@@ -310,15 +310,15 @@ const renderSleepItem = (it: BuiltItem, key: number): ReactNode => {
       key={key}
       className="relative inline-block"
       style={{
-        width: "calc(162px + 54px * (var(--e0, 0) + var(--e1, 0) + var(--e2, 0)))",
+        width: "calc((162px + 54px * (var(--e0, 0) + var(--e1, 0) + var(--e2, 0))) * var(--pill-scale, 1))",
         height: 0,
-        marginLeft: 19,
-        marginRight: 4,
+        marginLeft: "calc(19px * var(--pill-scale, 1))",
+        marginRight: "calc(4px * var(--pill-scale, 1))",
       }}
     >
       <span
         className="disc-pop absolute left-0 top-[-44.8px] block"
-        style={vars(it.t, it.f)}
+        style={{ ...vars(it.t, it.f), transform: `scale(var(--pill-scale, 1))`, transformOrigin: "left top" }}
       >
         <LogoPill />
       </span>
@@ -547,7 +547,7 @@ const MobileSleepPanel = ({
     <div
       ref={typedRef}
       className="font-normal"
-      style={{ position: "absolute", left: 20, top: 170, maxWidth: "calc(100vw - 40px)", fontSize: "clamp(16px, 4vw, 22px)", lineHeight: "1.35", letterSpacing: 1.4 }}
+      style={{ position: "absolute", left: 20, top: 170, maxWidth: "calc(100vw - 40px)", fontSize: "clamp(16px, 4vw, 22px)", lineHeight: "1.35", letterSpacing: 1.4, "--pill-scale": 0.55 } as CSSProperties }
     >
       {SLEEP_LINES.map((l, li) => (
         <div key={li} style={{ height: "1.35em" }}>

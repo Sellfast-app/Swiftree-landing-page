@@ -444,14 +444,14 @@ const MobileOffers = ({
   jumpRefs: MutableRefObject<(HTMLDivElement | null)[]>;
   onJump: JumpFn;
 }) => (
-  <div className="lg:hidden">
+  <div className="lg:hidden flex h-screen w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden">
     {CATEGORIES.map((cat, i) => (
       <div
         key={cat.id}
         ref={(el) => {
           jumpRefs.current[i] = el;
         }}
-        className="flex min-h-[100svh] flex-col overflow-hidden px-5 pb-0 pt-24 sm:px-8"
+        className="flex h-screen w-screen shrink-0 snap-start flex-col overflow-hidden px-5 pb-0 pt-24 sm:px-8"
         style={{ background: cat.bg }}
       >
         <h2
