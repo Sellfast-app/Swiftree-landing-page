@@ -318,7 +318,7 @@ const MobileScene = ({
   return (
     <div
       ref={sceneRef}
-      className="relative h-full w-full shrink-0 overflow-hidden px-5 pt-16"
+      className="relative w-full shrink-0 overflow-hidden px-5 pt-8"
       style={{ width: "100vw" }}
     >
       <div
@@ -333,32 +333,32 @@ const MobileScene = ({
       </div>
 
       {index === 0 && (
-        <>
+        <div className="relative mt-6 w-full" style={{ aspectRatio: "1547 / 457" }}>
           <img
             ref={refs.frontPlane}
             src="/building/aircraft.svg"
             alt=""
-            className="absolute bottom-0 left-0 w-full max-w-none opacity-0 will-change-transform"
+            className="absolute inset-0 w-full max-w-none opacity-0 will-change-transform"
           />
           <img
             ref={refs.risePlane}
             src="/building/airplane-rise.svg"
             alt=""
-            className="absolute bottom-0 left-0 w-full max-w-none opacity-0 will-change-transform"
+            className="absolute inset-0 w-full max-w-none opacity-0 will-change-transform"
           />
-        </>
+        </div>
       )}
 
       {index === 1 && (
         <img
           src="/building/runway.svg"
           alt=""
-          className="absolute bottom-0 left-0 w-full max-w-none"
+          className="mt-6 w-full max-w-none"
         />
       )}
 
       {index === 2 && (
-        <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between px-5">
+        <div className="mt-6 flex items-end justify-between">
           <img src="/building/boxes-woman.svg" alt="" className="w-[50%] max-w-none" />
           <img
             src="/building/megaphone-woman.svg"
@@ -467,7 +467,7 @@ const StorySection = () => {
       >
         <div ref={stageWrapRef} className="sticky top-0 h-screen w-full overflow-hidden">
           {isMobile ? (
-            <div ref={trackRef} className="flex h-full w-full will-change-transform">
+            <div ref={trackRef} className="flex h-full w-full items-start will-change-transform">
               {SCENES.map((scene, i) => (
                 <MobileScene
                   key={i}
