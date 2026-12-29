@@ -302,70 +302,6 @@ const DesktopScene = ({
   );
 };
 
-/* ---------------- Mobile scenes ---------------- */
-
-const MobileScene = ({
-  index,
-  scene,
-  sceneRef,
-}: {
-  index: number;
-  scene: BuiltScene;
-  sceneRef: (el: HTMLDivElement | null) => void;
-}) => {
-  return (
-    <div
-      ref={sceneRef}
-      className="relative flex min-h-[100svh] flex-col overflow-x-hidden overflow-y-hidden px-5 pt-24 sm:px-8"
-    >
-      <div
-        className="relative z-10 font-semibold tracking-[-0.01em] text-[#468462]"
-        style={{ fontSize: "clamp(30px, 7.2vw, 48px)", lineHeight: 1.26 }}
-      >
-        {scene.lines.map((line, li) => (
-          <div key={li}>
-            {line.map((it, ii) => renderItem(it, ii))}
-          </div>
-        ))}
-      </div>
-
-      {index === 0 && (
-        <div className="relative mt-auto aspect-[1547/457] w-[calc(100%+2.5rem)] -mx-5 sm:w-[calc(100%+4rem)] sm:-mx-8">
-          <img
-            src="/building/aircraft.svg"
-            alt=""
-            className="story-dim absolute bottom-0 left-0 w-full max-w-none"
-            style={vars(0.74, 0.12)}
-          />
-          <img
-            src="/building/airplane-rise.svg"
-            alt=""
-            className="story-reveal absolute bottom-0 left-0 w-full max-w-none"
-            style={vars(0.78, 0.18)}
-          />
-        </div>
-      )}
-
-      {index === 1 && (
-        <div className="mt-auto w-[calc(100%+2.5rem)] -mx-5 sm:w-[calc(100%+4rem)] sm:-mx-8">
-          <img src="/building/runway.svg" alt="" className="block w-full max-w-none" />
-        </div>
-      )}
-
-      {index === 2 && (
-        <div className="mt-auto flex w-[calc(100%+1.25rem)] -mx-5 items-end justify-between sm:w-[calc(100%+4rem)] sm:-mx-8">
-          <img src="/building/boxes-woman.svg" alt="" className="w-[56%] max-w-none" />
-          <img
-            src="/building/megaphone-woman.svg"
-            alt=""
-            className="mb-[9%] w-[38%] max-w-none"
-          />
-        </div>
-      )}
-    </div>
-  );
-};
-
 /* ---------------- Section ---------------- */
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -376,20 +312,29 @@ const StorySection = () => {
   const stageWrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const sceneRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const mobileRefs = useRef<(HTMLDivElement | null)[]>([]);
   const frontPlaneRef = useRef<HTMLImageElement>(null);
   const risePlaneRef = useRef<HTMLImageElement>(null);
   const [scale, setScale] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
 
   // Fit the 1728 x 1117 stage to the viewport width.
   useEffect(() => {
     const el = stageWrapRef.current;
     if (!el) return;
-    const update = () => setScale(el.getBoundingClientRect().width / DESIGN_W);
+    const update = () => {
+      const mobile = window.innerWidth < 1024;
+      setIsMobile(mobile);
+      const raw = el.getBoundingClientRect().width / DESIGN_W;
+      setScale(mobile ? Math.max(0.4, raw) : raw);
+    };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    return () => ro.disconnect();
+    window.addEventListener("resize", update);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   // Scroll progress: drives the horizontal track, the typewriter and the planes.
@@ -441,16 +386,6 @@ const StorySection = () => {
         }
       }
 
-      // Mobile: each scene has its own typewriter progress.
-      for (let i = 0; i < SCENE_COUNT; i++) {
-        const el = mobileRefs.current[i];
-        if (!el) continue;
-        const r = el.getBoundingClientRect();
-        if (r.height === 0) continue;
-        const p = clamp01((vh * 0.92 - r.top) / (r.height * 0.72));
-        el.style.setProperty("--sp", p.toFixed(4));
-      }
-
       raf = requestAnimationFrame(loop);
     };
 
@@ -462,20 +397,20 @@ const StorySection = () => {
 
   return (
     <section data-dark-section className="relative bg-[#005124]">
-      {/* Desktop: sticky stage with horizontal scenes */}
+      {/* Sticky stage with horizontal scenes (same on all screen sizes) */}
       <div
         ref={outerRef}
-        className="relative hidden lg:block"
-        style={{ height: `calc(100vh + ${SCENE_COUNT * SCENE_VH}vh)` }}
+        className="relative"
+        style={{ height: `calc(100vh + ${SCENE_COUNT * (isMobile ? 60 : SCENE_VH)}vh)` }}
       >
         <div ref={stageWrapRef} className="sticky top-0 h-screen w-full overflow-hidden">
           <div
-            className="absolute bottom-0 left-0"
+            className={isMobile ? "absolute top-0 left-0" : "absolute bottom-0 left-0"}
             style={{
               width: DESIGN_W,
               height: DESIGN_H,
               transform: `scale(${scale})`,
-              transformOrigin: "bottom left",
+              transformOrigin: isMobile ? "top left" : "bottom left",
             }}
           >
             <div ref={trackRef} className="flex h-full w-full will-change-transform">
@@ -495,19 +430,7 @@ const StorySection = () => {
         </div>
       </div>
 
-      {/* Mobile: the three scenes stack vertically */}
-      <div className="lg:hidden">
-        {SCENES.map((scene, i) => (
-          <MobileScene
-            key={i}
-            index={i}
-            scene={scene}
-            sceneRef={(el) => {
-              mobileRefs.current[i] = el;
-            }}
-          />
-        ))}
-      </div>
+
     </section>
   );
 };
