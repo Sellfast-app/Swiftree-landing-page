@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * "Powering everyday hustle, one link at a time." stats section, below the
@@ -73,9 +73,11 @@ const BAR_BG = "linear-gradient(180deg, #D8FEE0 0%, #F2FFF5 100%)";
 /** Scales a fixed-size design box to the width of its wrapper (same as the hero). */
 const ScaledBox = ({ width, height, children }: { width: number; height: number; children: ReactNode }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(() =>
+    typeof window !== "undefined" ? Math.min(1, window.innerWidth / width) : 1
+  );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const update = () => setScale(el.getBoundingClientRect().width / width);

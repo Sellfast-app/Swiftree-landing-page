@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowRight, X } from "lucide-react";
 import MapPanel from "@/components/hero/MapPanel";
 
@@ -27,9 +27,11 @@ const ScaledBox = ({
   children: ReactNode;
 }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(() =>
+    typeof window !== "undefined" ? Math.min(1, window.innerWidth / width) : 1
+  );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
     const update = () => {

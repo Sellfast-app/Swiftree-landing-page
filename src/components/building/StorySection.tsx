@@ -316,7 +316,7 @@ const MobileScene = ({
   return (
     <div
       ref={sceneRef}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden px-5 pt-24 sm:px-8"
+      className="relative flex min-h-[100svh] flex-col overflow-x-hidden overflow-y-hidden px-5 pt-24 sm:px-8"
     >
       <div
         className="relative z-10 font-semibold tracking-[-0.01em] text-[#468462]"
