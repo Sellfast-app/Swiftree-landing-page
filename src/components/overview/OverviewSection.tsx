@@ -155,6 +155,56 @@ const DesktopPanel = ({
   </div>
 );
 
+const MobileOverviewPanel = ({
+  panel,
+  first,
+  innerRef,
+}: {
+  panel: Panel;
+  first: boolean;
+  innerRef: (el: HTMLDivElement | null) => void;
+}) => (
+  <div
+    ref={innerRef}
+    className="absolute inset-0 overflow-hidden"
+    style={{
+      background: BG,
+      opacity: first ? 1 : 0,
+      visibility: first ? "visible" : "hidden",
+      pointerEvents: first ? "auto" : "none",
+      willChange: "opacity, transform",
+    }}
+  >
+    <div className="px-5 pt-16">
+      <h2
+        className={`font-semibold ${panel.centered ? "text-center" : ""}`}
+        style={{ color: INK, fontSize: "clamp(30px, 8vw, 46px)", lineHeight: 1.08 }}
+      >
+        {panel.heading.join(" ")}
+      </h2>
+      <p
+        className={`mt-4 ${panel.centered ? "text-center" : ""}`}
+        style={{ color: PARA, fontSize: "clamp(16px, 4vw, 22px)", lineHeight: 1.32 }}
+      >
+        {panel.para.join(" ")}
+      </p>
+    </div>
+    {panel.img.src.includes("dashboard") ? (
+      <img
+        src={panel.img.src}
+        alt=""
+        className="absolute bottom-0 left-0 w-full max-w-none"
+      />
+    ) : (
+      <img
+        src={panel.img.src}
+        alt=""
+        className="absolute bottom-4 left-1/2 w-[70%] max-w-[320px] -translate-x-1/2"
+      />
+    )}
+  </div>
+);
+
 const MobilePanel = ({ panel }: { panel: Panel }) => (
   <div
     className="relative flex min-h-[100svh] flex-col overflow-hidden px-5 pb-0 pt-24 sm:px-8"
@@ -190,14 +240,17 @@ const MobilePanel = ({ panel }: { panel: Panel }) => (
   </div>
 );
 
+const isMobileOverview = typeof window !== "undefined" && window.innerWidth < 1024;
+
 const OverviewSection = () => {
   const outerRef = useRef<HTMLDivElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [scale, setScale] = useState(0);
 
-  // Fit the 1728 x 1117 stage to the viewport width.
+  // Fit the 1728 x 1117 stage to the viewport width (desktop only).
   useEffect(() => {
+    if (isMobileOverview) return;
     const el = stageWrapRef.current;
     if (!el) return;
     const update = () => setScale(el.getBoundingClientRect().width / DESIGN_W);
@@ -255,25 +308,17 @@ const OverviewSection = () => {
 
   return (
     <section className="relative" style={{ background: BG }}>
-      {/* Desktop: pinned stage with stacked, cross-fading panels */}
+      {/* Pinned stage with stacked, cross-fading panels */}
       <div
         ref={outerRef}
-        className="relative hidden lg:block"
+        className="relative"
         style={{ height: `calc(100vh + ${PANEL_COUNT * SPAN_VH}vh)` }}
       >
         <div ref={stageWrapRef} className="sticky top-0 h-screen w-full overflow-hidden">
-          <div
-            className="absolute bottom-0 left-0"
-            style={{
-              width: DESIGN_W,
-              height: DESIGN_H,
-              transform: `scale(${scale})`,
-              transformOrigin: "bottom left",
-            }}
-          >
+          {isMobileOverview ? (
             <div className="relative h-full w-full">
               {PANELS.map((panel, i) => (
-                <DesktopPanel
+                <MobileOverviewPanel
                   key={panel.id}
                   panel={panel}
                   first={i === 0}
@@ -283,15 +328,31 @@ const OverviewSection = () => {
                 />
               ))}
             </div>
-          </div>
+          ) : (
+            <div
+              className="absolute bottom-0 left-0"
+              style={{
+                width: DESIGN_W,
+                height: DESIGN_H,
+                transform: `scale(${scale})`,
+                transformOrigin: "bottom left",
+              }}
+            >
+              <div className="relative h-full w-full">
+                {PANELS.map((panel, i) => (
+                  <DesktopPanel
+                    key={panel.id}
+                    panel={panel}
+                    first={i === 0}
+                    innerRef={(el) => {
+                      panelRefs.current[i] = el;
+                    }}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
         </div>
-      </div>
-
-      {/* Mobile: the 3 panels stack vertically */}
-      <div className="lg:hidden">
-        {PANELS.map((panel) => (
-          <MobilePanel key={panel.id} panel={panel} />
-        ))}
       </div>
     </section>
   );

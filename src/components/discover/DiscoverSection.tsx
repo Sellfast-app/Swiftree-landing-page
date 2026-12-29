@@ -482,6 +482,92 @@ const MobileSleep = () => (
   </MobileShell>
 );
 
+/* ---------------- Mobile pinned panels ---------------- */
+
+const mobileStacked = (bg: string, first: boolean): CSSProperties => ({
+  background: bg,
+  opacity: first ? 1 : 0,
+  visibility: first ? "visible" : "hidden",
+  pointerEvents: first ? "auto" : "none",
+  willChange: "opacity, transform",
+});
+
+const MobileDiscoverPanel = ({ panelRef, first }: PanelProps) => (
+  <div ref={panelRef} className="absolute inset-0 overflow-hidden" style={mobileStacked(BLUE_BG, first)}>
+    <h2
+      className="font-semibold"
+      style={{ position: "absolute", left: 20, top: 90, fontSize: "clamp(30px, 8vw, 46px)", lineHeight: "1.1", letterSpacing: 1.2, color: NAVY }}
+    >
+      Discover more with Swiftree
+    </h2>
+    <img src="/discover/items.svg" alt="" className="absolute bottom-0 left-1/2 w-[96%] -translate-x-1/2 max-w-none" />
+  </div>
+);
+
+const MobileMarketplacePanel = ({ panelRef, first }: PanelProps) => (
+  <div ref={panelRef} className="absolute inset-0 overflow-hidden" style={mobileStacked(BLUE_BG, first)}>
+    <h2
+      className="font-semibold"
+      style={{ position: "absolute", left: 20, top: 80, fontSize: "clamp(30px, 8vw, 46px)", lineHeight: "1.1", letterSpacing: 1.2, color: NAVY }}
+    >
+      <div>Great businesses</div>
+      <div>deserve to be</div>
+      <div>discovered.</div>
+    </h2>
+    <p
+      className="font-normal"
+      style={{ position: "absolute", left: 20, top: 260, fontSize: "clamp(16px, 4vw, 22px)", lineHeight: "1.3", letterSpacing: 1.4, color: BLUE_PARA }}
+    >
+      Your next favourite store, meal or experience could be just around the corner.
+    </p>
+    <a
+      href="/marketplace"
+      className="absolute flex h-[56px] items-center rounded-[12px] px-6 text-[18px] font-medium text-white"
+      style={{ left: 20, top: 360, background: "linear-gradient(180deg,#0B2F76 0%,#123C98 20%,#0D3AA2 78%,#052060 100%)" }}
+    >
+      Explore the marketplace
+    </a>
+    <img src="/discover/marketplace.svg" alt="" className="absolute bottom-0 right-0 w-[70%] max-w-none" />
+  </div>
+);
+
+const MobileSleepPanel = ({
+  panelRef,
+  first,
+  typedRef,
+}: PanelProps & { typedRef: (el: HTMLDivElement | null) => void }) => (
+  <div ref={panelRef} className="absolute inset-0 overflow-hidden" style={mobileStacked(GREEN_BG, first)}>
+    <h2
+      className="flex items-center gap-2 font-semibold"
+      style={{ position: "absolute", left: 20, top: 80, fontSize: "clamp(30px, 8vw, 46px)", lineHeight: "1.1", letterSpacing: 0.6, color: INK_GREEN }}
+    >
+      Sell while you sleep
+      <Moon className="h-[1.05em] w-auto shrink-0" />
+    </h2>
+    <div
+      ref={typedRef}
+      className="font-normal"
+      style={{ position: "absolute", left: 20, top: 170, maxWidth: "calc(100vw - 40px)", fontSize: "clamp(16px, 4vw, 22px)", lineHeight: "1.35", letterSpacing: 1.4 }}
+    >
+      {SLEEP_LINES.map((l, li) => (
+        <div key={li} style={{ height: "1.35em" }}>
+          {l.map((it, ii) => renderSleepItem(it, ii))}
+        </div>
+      ))}
+    </div>
+    <a
+      href="https://vendor.swiftree.app/signup"
+      target="_blank"
+      rel="noopener noreferrer"
+      className="absolute flex h-[52px] items-center rounded-[14px] px-5 text-[18px] font-normal text-white"
+      style={{ left: 20, top: 360, background: "linear-gradient(180deg,#10882B 0%,#06802A 22%,#04741D 62%,#055E1B 100%)" }}
+    >
+      Explore WhatsApp AI
+    </a>
+    <img src="/discover/phone.svg" alt="" className="absolute bottom-0 right-0 w-[45%] max-w-none" />
+  </div>
+);
+
 /* ---------------- Section ---------------- */
 
 /** Logo widths (0..1 each) for the typing progress p. */
@@ -502,6 +588,8 @@ const logoOpen = (p: number): [number, number, number] => {
   return [0, 0, 1];
 };
 
+const isMobileDiscover = typeof window !== "undefined" && window.innerWidth < 1024;
+
 const DiscoverSection = () => {
   const outerRef = useRef<HTMLDivElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
@@ -509,8 +597,9 @@ const DiscoverSection = () => {
   const typedRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(0);
 
-  // Fit the 1728 x 1117 stage to the viewport width.
+  // Fit the 1728 x 1117 stage to the viewport width (desktop only).
   useEffect(() => {
+    if (isMobileDiscover) return;
     const el = stageWrapRef.current;
     if (!el) return;
     const update = () => setScale(el.getBoundingClientRect().width / DESIGN_W);
@@ -579,50 +668,69 @@ const DiscoverSection = () => {
 
   return (
     <section className="relative" style={{ background: GREEN_BG }}>
-      {/* Desktop: pinned stage with stacked, cross-fading panels */}
+      {/* Pinned stage with stacked, cross-fading panels */}
       <div
         ref={outerRef}
-        className="relative hidden lg:block"
+        className="relative"
         style={{ height: `calc(100vh + ${PANEL_COUNT * SPAN_VH}vh)` }}
       >
         <div ref={stageWrapRef} className="sticky top-0 h-screen w-full overflow-hidden">
-          <div
-            className="absolute bottom-0 left-0"
-            style={{
-              width: DESIGN_W,
-              height: DESIGN_H,
-              transform: `scale(${scale})`,
-              transformOrigin: "bottom left",
-            }}
-          >
+          {isMobileDiscover ? (
             <div className="relative h-full w-full">
-              {PANEL_KINDS.map((kind, i) => {
-                const ref = (el: HTMLDivElement | null) => {
-                  panelRefs.current[i] = el;
-                };
-                if (kind === "discover") return <DiscoverPanel key={i} panelRef={ref} first={i === 0} />;
-                if (kind === "marketplace") return <MarketplacePanel key={i} panelRef={ref} first={i === 0} />;
-                return (
-                  <SleepPanel
-                    key={i}
-                    panelRef={ref}
-                    first={i === 0}
-                    typedRef={(el) => {
-                      typedRef.current = el;
-                    }}
-                  />
-                );
-              })}
+              <MobileDiscoverPanel
+                panelRef={(el) => {
+                  panelRefs.current[0] = el;
+                }}
+                first={true}
+              />
+              <MobileMarketplacePanel
+                panelRef={(el) => {
+                  panelRefs.current[1] = el;
+                }}
+                first={false}
+              />
+              <MobileSleepPanel
+                panelRef={(el) => {
+                  panelRefs.current[2] = el;
+                }}
+                first={false}
+                typedRef={(el) => {
+                  typedRef.current = el;
+                }}
+              />
             </div>
-          </div>
+          ) : (
+            <div
+              className="absolute bottom-0 left-0"
+              style={{
+                width: DESIGN_W,
+                height: DESIGN_H,
+                transform: `scale(${scale})`,
+                transformOrigin: "bottom left",
+              }}
+            >
+              <div className="relative h-full w-full">
+                {PANEL_KINDS.map((kind, i) => {
+                  const ref = (el: HTMLDivElement | null) => {
+                    panelRefs.current[i] = el;
+                  };
+                  if (kind === "discover") return <DiscoverPanel key={i} panelRef={ref} first={i === 0} />;
+                  if (kind === "marketplace") return <MarketplacePanel key={i} panelRef={ref} first={i === 0} />;
+                  return (
+                    <SleepPanel
+                      key={i}
+                      panelRef={ref}
+                      first={i === 0}
+                      typedRef={(el) => {
+                        typedRef.current = el;
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
-      </div>
-
-      {/* Mobile: the panels stack vertically */}
-      <div className="lg:hidden">
-        <MobileDiscover />
-        <MobileMarketplace />
-        <MobileSleep />
       </div>
     </section>
   );
