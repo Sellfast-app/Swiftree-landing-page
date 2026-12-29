@@ -119,6 +119,83 @@ All colors MUST be HSL.
   }
 }
 
+@layer components {
+  /* Scroll story (section below the hero): letters turn from #468462 to white. */
+  .story-letter {
+    --on: clamp(0, calc((var(--sp, 0) - var(--t, 0)) / var(--f, 0.03)), 1);
+    color: rgb(calc(70 + 185 * var(--on)), calc(132 + 123 * var(--on)), calc(98 + 157 * var(--on)));
+  }
+
+  .story-on {
+    --on: clamp(0, calc((var(--sp, 0) - var(--t, 0)) / var(--f, 0.04)), 1);
+  }
+
+  .story-reveal {
+    --on: clamp(0, calc((var(--sp, 0) - var(--t, 0)) / var(--f, 0.04)), 1);
+    opacity: var(--on);
+    transform: scale(calc(0.84 + 0.16 * var(--on)));
+  }
+
+  .story-dim {
+    --on: clamp(0, calc((var(--sp, 0) - var(--t, 0)) / var(--f, 0.04)), 1);
+    opacity: calc(1 - var(--on));
+    color: #468462;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .story-reveal {
+      transform: none;
+    }
+  }
+
+  /* Discover section (below overview): paragraph letters turn from light green to full green. */
+  .disc-letter {
+    --on: clamp(0, calc((var(--sp, 0) - var(--t, 0)) / var(--f, 0.03)), 1);
+    color: rgb(calc(201 - 70 * var(--on)), calc(223 - 48 * var(--on)), calc(211 - 62 * var(--on)));
+  }
+
+  .disc-pop {
+    --on: clamp(0, calc((var(--sp, 0) - var(--t, 0)) / var(--f, 0.05)), 1);
+    opacity: var(--on);
+    transform: scale(calc(0.84 + 0.16 * var(--on)));
+    transform-origin: 50% 50%;
+  }
+
+  /* Logo pill: the closed circle fades out while the wide pill fades in as --e goes 0 -> 1. */
+  .disc-morph-icon {
+    opacity: calc(1 - var(--e, 0));
+  }
+
+  .disc-morph-full {
+    opacity: var(--e, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .disc-pop {
+      transform: none;
+    }
+  }
+
+  /* Offerings layer: opens over the page when the intro button is clicked. */
+  .offer-layer-in {
+    animation: offer-layer-in 0.28s ease-out both;
+  }
+
+  /* Steps layer: opens over the page when "Here's How You Get Started" is clicked. */
+  .steps-layer-in {
+    animation: offer-layer-in 0.28s ease-out both;
+  }
+
+  @keyframes offer-layer-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

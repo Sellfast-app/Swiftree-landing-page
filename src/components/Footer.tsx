@@ -57,7 +57,7 @@ const Footer = () => {
 
       {/* Main Footer Content */}
       <div className="border-t border-white/10">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:pb-28">
           <div className="flex flex-col lg:flex-row justify-between gap-12 lg:gap-8">
             {/* Logo and Description */}
             <div className="space-y-4 lg:max-w-xs">
