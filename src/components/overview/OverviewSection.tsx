@@ -166,7 +166,7 @@ const MobileOverviewPanel = ({
 }) => (
   <div
     ref={innerRef}
-    className="absolute inset-0 overflow-hidden"
+    className="absolute inset-0 overflow-hidden px-5 pt-16"
     style={{
       background: BG,
       opacity: first ? 1 : 0,
@@ -175,32 +175,22 @@ const MobileOverviewPanel = ({
       willChange: "opacity, transform",
     }}
   >
-    <div className="px-5 pt-16">
-      <h2
-        className={`font-semibold ${panel.centered ? "text-center" : ""}`}
-        style={{ color: INK, fontSize: "clamp(30px, 8vw, 46px)", lineHeight: 1.08 }}
-      >
-        {panel.heading.join(" ")}
-      </h2>
-      <p
-        className={`mt-4 ${panel.centered ? "text-center" : ""}`}
-        style={{ color: PARA, fontSize: "clamp(16px, 4vw, 22px)", lineHeight: 1.32 }}
-      >
-        {panel.para.join(" ")}
-      </p>
-    </div>
+    <h2
+      className={`font-semibold ${panel.centered ? "text-center" : ""}`}
+      style={{ color: INK, fontSize: "clamp(30px, 8vw, 46px)", lineHeight: 1.08 }}
+    >
+      {panel.heading.join(" ")}
+    </h2>
+    <p
+      className={`mt-4 ${panel.centered ? "text-center" : ""}`}
+      style={{ color: PARA, fontSize: "clamp(16px, 4vw, 22px)", lineHeight: 1.32 }}
+    >
+      {panel.para.join(" ")}
+    </p>
     {panel.img.src.includes("dashboard") ? (
-      <img
-        src={panel.img.src}
-        alt=""
-        className="absolute bottom-0 left-0 w-full max-w-none"
-      />
+      <img src={panel.img.src} alt="" className="mt-6 w-full max-w-none" />
     ) : (
-      <img
-        src={panel.img.src}
-        alt=""
-        className="absolute bottom-4 left-1/2 w-[70%] max-w-[320px] -translate-x-1/2"
-      />
+      <img src={panel.img.src} alt="" className="mt-6 w-[70%] max-w-[320px]" />
     )}
   </div>
 );

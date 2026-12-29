@@ -323,7 +323,7 @@ const MobileScene = ({
     >
       <div
         className="font-semibold text-[#468462]"
-        style={{ fontSize: "clamp(22px, 6vw, 30px)", lineHeight: 1.25 }}
+        style={{ fontSize: "clamp(30px, 8vw, 40px)", lineHeight: 1.2 }}
       >
         {scene.lines.map((line, li) => (
           <div key={li} className="mb-1">
