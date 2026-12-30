@@ -46,6 +46,7 @@ const Index = () => {
       <DiscoverSection />
       <PowerStatsSection />
       <TradeCtaSection />
+      {/* <PricingPlans /> */}
       {/* Old sections hidden for now, keep the footer.
       <Features />
       <StoreTutorial/>
@@ -54,7 +55,6 @@ const Index = () => {
       <StorefrontGenerator />
       <Testimonials />
       <Stats/>
-      <PricingPlans/>
       */}
       <Footer />
     </div>

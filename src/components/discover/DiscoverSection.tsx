@@ -552,10 +552,10 @@ const MobileSleepPanel = ({
     >
       Explore WhatsApp AI
     </a>
-    <div className="mt-6 flex items-end justify-between gap-3">
-      <img src="/discover/truck.svg" alt="" className="w-[42%] max-w-none" />
-      <img src="/discover/wa-group.svg" alt="" className="w-[46%] max-w-none" />
-      <img src="/discover/phone.svg" alt="" className="w-[30%] max-w-none" />
+    <div className="mt-6 sleep-svg-stack flex flex-col items-center gap-4">
+      <img src="/discover/truck.svg" alt="" className="h-auto w-auto max-h-[96px]" />
+      <img src="/discover/wa-group.svg" alt="" className="h-auto w-auto max-h-[156px]" />
+      <img src="/discover/phone.svg" alt="" className="h-auto w-auto max-h-[196px]" />
     </div>
   </div>
 );

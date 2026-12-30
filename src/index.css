@@ -206,3 +206,45 @@ All colors MUST be HSL.
     font-family: var(--font-ui);
   }
 }
+
+/* Short landscape phones: anchor the Story scenes to the top instead of
+   centering them, so the artwork keeps its natural position. */
+@media (max-height: 500px) and (max-width: 1023px) {
+  .story-scene-mobile {
+    padding-top: 4rem;
+    padding-bottom: 1rem;
+    justify-content: flex-start;
+  }
+}
+
+/* "Sell while you sleep": on shorter phones the stacked SVGs shrink so the
+   pinned panel still fits the viewport. */
+@media (max-height: 700px) and (max-width: 1023px) {
+  .sleep-svg-stack {
+    gap: 8px;
+  }
+  .sleep-svg-stack img:nth-child(1) {
+    max-height: 70px;
+  }
+  .sleep-svg-stack img:nth-child(2) {
+    max-height: 110px;
+  }
+  .sleep-svg-stack img:nth-child(3) {
+    max-height: 140px;
+  }
+}
+
+@media (max-height: 620px) and (max-width: 1023px) {
+  .sleep-svg-stack {
+    gap: 6px;
+  }
+  .sleep-svg-stack img:nth-child(1) {
+    max-height: 40px;
+  }
+  .sleep-svg-stack img:nth-child(2) {
+    max-height: 64px;
+  }
+  .sleep-svg-stack img:nth-child(3) {
+    max-height: 92px;
+  }
+}

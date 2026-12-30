@@ -695,7 +695,10 @@ const StepsSection = () => {
   const [open, setOpen] = useState(false);
   const [initial, setInitial] = useState(0);
 
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => {
+    document.body.style.overflow = "";
+    setOpen(false);
+  }, []);
   const openFlow = useCallback(() => {
     setInitial(0);
     setOpen(true);

@@ -318,11 +318,10 @@ const MobileScene = ({
   return (
     <div
       ref={sceneRef}
-      className="relative w-full shrink-0 overflow-hidden px-5 pt-8"
-      style={{ width: "100vw" }}
+      className="relative flex min-h-[100svh] w-screen shrink-0 flex-col items-center justify-center overflow-hidden px-5 pb-8 pt-24 sm:px-8 story-scene-mobile"
     >
       <div
-        className="font-semibold text-[#468462]"
+        className="w-full font-semibold text-[#468462]"
         style={{ fontSize: "clamp(30px, 8vw, 40px)", lineHeight: 1.2 }}
       >
         {scene.lines.map((line, li) => (
@@ -350,15 +349,17 @@ const MobileScene = ({
       )}
 
       {index === 1 && (
-        <img
-          src="/building/runway.svg"
-          alt=""
-          className="mt-6 w-full max-w-none"
-        />
+        <div className="mt-6 w-full">
+          <img
+            src="/building/runway.svg"
+            alt=""
+            className="w-full max-w-none"
+          />
+        </div>
       )}
 
       {index === 2 && (
-        <div className="mt-6 flex items-end justify-between">
+        <div className="mt-6 flex w-full items-end justify-between">
           <img src="/building/boxes-woman.svg" alt="" className="w-[50%] max-w-none" />
           <img
             src="/building/megaphone-woman.svg"
@@ -443,8 +444,10 @@ const StorySection = () => {
           }
         }
         if (trackRef.current) {
-          const slidePx = isMobile ? window.innerWidth : DESIGN_W;
-          trackRef.current.style.transform = `translate3d(${(-slide * slidePx).toFixed(2)}px, 0, 0)`;
+          const stepPx = isMobile
+            ? trackRef.current.children[0]?.getBoundingClientRect().width || window.innerWidth
+            : DESIGN_W;
+          trackRef.current.style.transform = `translate3d(${(-slide * stepPx).toFixed(2)}px, 0, 0)`;
         }
       }
 
@@ -453,7 +456,7 @@ const StorySection = () => {
 
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, []);
+  }, [isMobile]);
 
   const refs: DesktopRefs = { frontPlane: frontPlaneRef, risePlane: risePlaneRef };
 
@@ -467,7 +470,7 @@ const StorySection = () => {
       >
         <div ref={stageWrapRef} className="sticky top-0 h-screen w-full overflow-hidden">
           {isMobile ? (
-            <div ref={trackRef} className="flex h-full w-full items-start will-change-transform">
+            <div ref={trackRef} className="flex h-full w-max items-start will-change-transform">
               {SCENES.map((scene, i) => (
                 <MobileScene
                   key={i}

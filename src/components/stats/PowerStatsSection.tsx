@@ -128,11 +128,11 @@ const PowerStatsSection = () => {
         const barEl = barRefs[i];
         const numEl = numRefs[i];
         if (barEl) {
-          barEl.style.height = mobile ? `${(bar.h * e).toFixed(1)}px` : `${(bar.h * e).toFixed(2)}px`;
+          barEl.style.height = mobile ? `${((bar.h / 2) * e).toFixed(1)}px` : `${(bar.h * e).toFixed(2)}px`;
         }
         if (numEl) {
           if (mobile) {
-            numEl.style.bottom = `${(bar.h * e + 10).toFixed(1)}px`;
+            numEl.style.bottom = `${((bar.h / 2) * e + 10).toFixed(1)}px`;
           } else {
             numEl.style.bottom = `${(bar.h * e + 20.3).toFixed(2)}px`;
           }
@@ -251,37 +251,34 @@ const PowerStatsSection = () => {
         </p>
 
         {/* Bars use the same shapes as the design, at half height. */}
-        <div className="mt-14 flex items-end gap-[5.5%]">
-          {BARS.map((bar, i) => {
-            const h = bar.h / 2;
-            return (
-              <div key={bar.label} className="relative" style={{ width: bar.w / 2 }}>
+        <div className="mt-14 flex h-[280px] items-end gap-3 lg:hidden">
+          {BARS.map((bar, i) => (
+            <div key={bar.label} className="relative flex h-full flex-1 items-end">
+              <div
+                ref={(el) => {
+                  mobNumRefs.current[i] = el;
+                }}
+                className="absolute inset-x-0 text-center font-semibold"
+                style={{ bottom: 10, fontSize: "clamp(18px, 5.4vw, 30px)", lineHeight: 1, color: INK, fontVariantNumeric: "normal" }}
+              >
+                0
+              </div>
+              <div
+                ref={(el) => {
+                  mobBarRefs.current[i] = el;
+                }}
+                className="relative w-full overflow-hidden"
+                style={{ height: 0, borderTop: `2px solid ${GREEN}`, background: BAR_BG }}
+              >
                 <div
-                  ref={(el) => {
-                    mobNumRefs.current[i] = el;
-                  }}
-                  className="absolute inset-x-0 whitespace-nowrap text-center font-semibold"
-                  style={{ bottom: 10, fontSize: "clamp(18px, 5.4vw, 30px)", lineHeight: 1, color: INK, fontVariantNumeric: "normal" }}
+                  className="absolute inset-x-0 px-1 text-center font-normal"
+                  style={{ top: 7, fontSize: "clamp(9px, 2.2vw, 13px)", lineHeight: 1.15, color: GREEN }}
                 >
-                  0
-                </div>
-                <div
-                  ref={(el) => {
-                    mobBarRefs.current[i] = el;
-                  }}
-                  className="relative overflow-hidden"
-                  style={{ height: 0, borderTop: `2px solid ${GREEN}`, background: BAR_BG }}
-                >
-                  <div
-                    className="absolute inset-x-0 px-1 text-center font-normal"
-                    style={{ top: 7, fontSize: "clamp(9px, 2.2vw, 13px)", lineHeight: 1.15, color: GREEN }}
-                  >
-                    {bar.label}
-                  </div>
+                  {bar.label}
                 </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>
