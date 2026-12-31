@@ -64,7 +64,7 @@ const BUTTON_SHADOW = "inset 0 0 0 1.5px rgba(255,255,255,0.18)";
 
 const TradeCtaSection = () => {
   return (
-    <section className="relative overflow-hidden" style={{ background: BG }}>
+    <section data-dark-section className="relative overflow-hidden" style={{ background: BG }}>
       {/* ---------------- Desktop stage ---------------- */}
       <div className="hidden lg:block">
         <ScaledBox width={DESIGN_W} height={DESIGN_H}>
@@ -114,11 +114,11 @@ const TradeCtaSection = () => {
       </div>
 
       {/* ---------------- Mobile / tablet ---------------- */}
-      <div className="flex flex-col px-5 pb-0 pt-20 sm:px-8 lg:hidden">
+      <div className="flex min-h-[100svh] flex-col px-5 pb-0 pt-20 sm:px-8 lg:hidden">
         <h2
           data-aos="fade-up"
           className="font-semibold text-white"
-          style={{ fontSize: "clamp(32px, 8vw, 56px)", lineHeight: 1.12, letterSpacing: 0.2 }}
+          style={{ fontSize: "clamp(34px, 11vw, 64px)", lineHeight: 1.12, letterSpacing: 0.2 }}
         >
           Your next big move in trade starts here.
         </h2>
@@ -126,7 +126,7 @@ const TradeCtaSection = () => {
           data-aos="fade-up"
           data-aos-delay="90"
           className="mt-5 max-w-[720px] font-normal"
-          style={{ color: PARA, fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.3 }}
+          style={{ color: "#A9CDB9", fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.3 }}
         >
           Whether you&rsquo;re building a business or looking for something new, there&rsquo;s a place for you on
           Swiftree.
@@ -137,14 +137,15 @@ const TradeCtaSection = () => {
           rel="noopener noreferrer"
           data-aos="fade-up"
           data-aos-delay="160"
-          className="mt-7 inline-flex h-[64px] w-fit items-center gap-4 rounded-[12px] px-6 text-[20px] font-medium text-white"
+          className="mt-7 inline-flex h-[64px] w-fit items-center gap-4 rounded-[12px] px-6 text-[20px] font-medium text-white max-[359px]:gap-3 max-[359px]:px-5 max-[359px]:text-[16px]"
           style={{ background: BUTTON_BG, boxShadow: BUTTON_SHADOW }}
         >
           Get started with Swiftree
           <ArrowIcon />
         </a>
-        <div className="mt-10 w-[calc(100%+2.5rem)] -mx-5 sm:w-[calc(100%+4rem)] sm:-mx-8">
-          <img src="/cta/girl-groceries.svg" alt="" data-aos="fade-up" className="block w-full max-w-none" />
+        <div className="-mx-5 mt-auto pt-10 sm:-mx-8">
+          {/* No AOS here: at the base of the section it would stay hidden until you scroll past it. */}
+          <img src="/cta/girl-groceries.svg" alt="" className="-ml-[27.5%] block w-[155%] max-w-none sm:ml-0 sm:w-full" />
         </div>
       </div>
     </section>

@@ -6,7 +6,7 @@ import Usa from "./svgIcons/Usa";
 
 const Footer = () => {
   return (
-    <footer className="bg-[url(/bg.png)] bg-cover bg-center text-white">
+    <footer data-dark-section className="bg-[url(/bg.png)] bg-cover bg-center text-white">
       {/* Top CTA Section */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
@@ -83,7 +83,7 @@ const Footer = () => {
             </div>
 
             {/* Footer Links Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 flex-1">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-[359px]:gap-x-4 flex-1">
               {/* Product */}
               <div>
                 <h3 className="font-semibold text-base mb-4 text-white">Product</h3>

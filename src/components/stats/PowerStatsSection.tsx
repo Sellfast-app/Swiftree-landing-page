@@ -31,6 +31,8 @@ type Bar = {
   labelTop: number;
   label: string;
   format: (e: number) => string;
+  /** Shorter number for the narrow mobile columns. */
+  formatMobile?: (e: number) => string;
 };
 
 const BARS: Bar[] = [
@@ -49,6 +51,7 @@ const BARS: Bar[] = [
     labelTop: 20.2,
     label: "Orders processed",
     format: (e) => Math.round(300000 * e).toLocaleString("en-US") + "+",
+    formatMobile: (e) => Math.round(300 * e) + "K+",
   },
   {
     x: 760,
@@ -67,6 +70,9 @@ const BARS: Bar[] = [
     format: (e) => (99.9 * e).toFixed(1) + "%",
   },
 ];
+
+/** Mobile bars fill the free height: tallest bar (416 in the design) plus room for its number. */
+const mobileBarScale = (chartHeight: number) => Math.min(1.3, Math.max(0.6, (chartHeight - 60) / 416));
 
 const BAR_BG = "linear-gradient(180deg, #D8FEE0 0%, #F2FFF5 100%)";
 
@@ -123,20 +129,21 @@ const PowerStatsSection = () => {
       numRefs: (HTMLDivElement | null)[],
       mobile: boolean,
     ) => {
+      const k = mobile ? mobileBarScale(barRefs[0]?.parentElement?.offsetHeight ?? 0) : 1;
       for (let i = 0; i < BARS.length; i++) {
         const bar = BARS[i];
         const barEl = barRefs[i];
         const numEl = numRefs[i];
         if (barEl) {
-          barEl.style.height = mobile ? `${((bar.h / 2) * e).toFixed(1)}px` : `${(bar.h * e).toFixed(2)}px`;
+          barEl.style.height = mobile ? `${(bar.h * k * e).toFixed(1)}px` : `${(bar.h * e).toFixed(2)}px`;
         }
         if (numEl) {
           if (mobile) {
-            numEl.style.bottom = `${((bar.h / 2) * e + 10).toFixed(1)}px`;
+            numEl.style.bottom = `${(bar.h * k * e + 10).toFixed(1)}px`;
           } else {
             numEl.style.bottom = `${(bar.h * e + 20.3).toFixed(2)}px`;
           }
-          const text = bar.format(e);
+          const text = mobile && bar.formatMobile ? bar.formatMobile(e) : bar.format(e);
           if (numEl.textContent !== text) numEl.textContent = text;
         }
       }
@@ -232,11 +239,11 @@ const PowerStatsSection = () => {
       </div>
 
       {/* ---------------- Mobile / tablet ---------------- */}
-      <div ref={mobileRef} className="px-5 pb-0 pt-20 sm:px-8 lg:hidden">
+      <div ref={mobileRef} className="flex min-h-[100svh] flex-col px-5 pb-0 pt-20 sm:px-8 lg:hidden">
         <h2
           data-aos="fade-up"
           className="font-semibold"
-          style={{ color: INK, fontSize: "clamp(30px, 7.6vw, 52px)", lineHeight: 1.12, letterSpacing: 0.2 }}
+          style={{ color: INK, fontSize: "clamp(28px, 8.6vw, 52px)", lineHeight: 1.12, letterSpacing: 0.2 }}
         >
           Powering everyday hustle, one link at a time.
         </h2>
@@ -244,22 +251,22 @@ const PowerStatsSection = () => {
           data-aos="fade-up"
           data-aos-delay="80"
           className="mt-5 max-w-[720px]"
-          style={{ color: PARA, fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.3 }}
+          style={{ color: "#5F6B64", fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.3 }}
         >
           More businesses coming online. More orders being fulfilled. More opportunities being created. And
           we&rsquo;re just getting started.
         </p>
 
-        {/* Bars use the same shapes as the design, at half height. */}
-        <div className="mt-14 flex h-[280px] items-end gap-3 lg:hidden">
+        {/* Bars use the same shapes as the design, scaled down, and stand on the base of the section. */}
+        <div className="mt-8 flex min-h-[330px] flex-1 items-end gap-1.5 sm:gap-3 lg:hidden">
           {BARS.map((bar, i) => (
-            <div key={bar.label} className="relative flex h-full flex-1 items-end">
+            <div key={bar.label} className="relative flex flex-1 items-end self-stretch">
               <div
                 ref={(el) => {
                   mobNumRefs.current[i] = el;
                 }}
-                className="absolute inset-x-0 text-center font-semibold"
-                style={{ bottom: 10, fontSize: "clamp(18px, 5.4vw, 30px)", lineHeight: 1, color: INK, fontVariantNumeric: "normal" }}
+                className="absolute inset-x-0 whitespace-nowrap text-center font-semibold"
+                style={{ bottom: 10, fontSize: "clamp(14px, 4.4vw, 30px)", lineHeight: 1, color: INK, fontVariantNumeric: "normal" }}
               >
                 0
               </div>
@@ -271,8 +278,8 @@ const PowerStatsSection = () => {
                 style={{ height: 0, borderTop: `2px solid ${GREEN}`, background: BAR_BG }}
               >
                 <div
-                  className="absolute inset-x-0 px-1 text-center font-normal"
-                  style={{ top: 7, fontSize: "clamp(9px, 2.2vw, 13px)", lineHeight: 1.15, color: GREEN }}
+                  className="absolute inset-x-0 text-center font-normal"
+                  style={{ top: 7, fontSize: "clamp(10.5px, 2.9vw, 14px)", lineHeight: 1.15, color: "#1F7A36" }}
                 >
                   {bar.label}
                 </div>

@@ -154,6 +154,13 @@ All colors MUST be HSL.
     color: rgb(calc(201 - 70 * var(--on)), calc(223 - 48 * var(--on)), calc(211 - 62 * var(--on)));
   }
 
+  /* Full green is darker on mobile, where the text is small. */
+  @media (max-width: 1023px) {
+    .disc-letter {
+      color: rgb(calc(190 - 130 * var(--on)), calc(214 - 99 * var(--on)), calc(200 - 118 * var(--on)));
+    }
+  }
+
   .disc-pop {
     --on: clamp(0, calc((var(--sp, 0) - var(--t, 0)) / var(--f, 0.05)), 1);
     opacity: var(--on);
@@ -212,39 +219,5 @@ All colors MUST be HSL.
 @media (max-height: 500px) and (max-width: 1023px) {
   .story-scene-mobile {
     padding-top: 4rem;
-    padding-bottom: 1rem;
-    justify-content: flex-start;
-  }
-}
-
-/* "Sell while you sleep": on shorter phones the stacked SVGs shrink so the
-   pinned panel still fits the viewport. */
-@media (max-height: 700px) and (max-width: 1023px) {
-  .sleep-svg-stack {
-    gap: 8px;
-  }
-  .sleep-svg-stack img:nth-child(1) {
-    max-height: 70px;
-  }
-  .sleep-svg-stack img:nth-child(2) {
-    max-height: 110px;
-  }
-  .sleep-svg-stack img:nth-child(3) {
-    max-height: 140px;
-  }
-}
-
-@media (max-height: 620px) and (max-width: 1023px) {
-  .sleep-svg-stack {
-    gap: 6px;
-  }
-  .sleep-svg-stack img:nth-child(1) {
-    max-height: 40px;
-  }
-  .sleep-svg-stack img:nth-child(2) {
-    max-height: 64px;
-  }
-  .sleep-svg-stack img:nth-child(3) {
-    max-height: 92px;
   }
 }

@@ -14,6 +14,7 @@ const DESIGN_H = 1117;
 const PANEL_COUNT = 3;
 /** Vertical scroll distance per panel, in viewport heights. */
 const SPAN_VH = 85;
+const SPAN_VH_MOBILE = 62;
 /** Part of a span held on the panel. The rest fades to the next panel. */
 const HOLD = 0.7;
 /** Small vertical travel (px) during a panel fade. */
@@ -22,6 +23,8 @@ const FADE_SHIFT = 26;
 const BG = "#FFF7EB";
 const INK = "#352000";
 const PARA = "#A2947F";
+/** Darker on mobile, where the text is small. */
+const PARA_MOBILE = "#75664F";
 
 type Panel = {
   id: string;
@@ -166,7 +169,7 @@ const MobileOverviewPanel = ({
 }) => (
   <div
     ref={innerRef}
-    className="absolute inset-0 overflow-hidden px-5 pt-16"
+    className="absolute inset-0 flex flex-col overflow-hidden px-5 pt-20"
     style={{
       background: BG,
       opacity: first ? 1 : 0,
@@ -177,21 +180,30 @@ const MobileOverviewPanel = ({
   >
     <h2
       className={`font-semibold ${panel.centered ? "text-center" : ""}`}
-      style={{ color: INK, fontSize: "clamp(30px, 8vw, 46px)", lineHeight: 1.08 }}
+      style={{ color: INK, fontSize: "clamp(28px, 8.6vw, 52px)", lineHeight: 1.08 }}
     >
       {panel.heading.join(" ")}
     </h2>
     <p
       className={`mt-4 ${panel.centered ? "text-center" : ""}`}
-      style={{ color: PARA, fontSize: "clamp(16px, 4vw, 22px)", lineHeight: 1.32 }}
+      style={{ color: PARA_MOBILE, fontSize: "clamp(16px, 4.2vw, 22px)", lineHeight: 1.32 }}
     >
       {panel.para.join(" ")}
     </p>
-    {panel.img.src.includes("dashboard") ? (
-      <img src={panel.img.src} alt="" className="mt-6 w-full max-w-none" />
-    ) : (
-      <img src={panel.img.src} alt="" className="mt-6 w-[70%] max-w-[320px]" />
-    )}
+    {/* mt-auto keeps the art on the base of the panel. Short screens crop its bottom edge instead of leaving a gap. */}
+    <div className="mt-auto shrink-0 pt-8">
+      {panel.img.src.includes("dashboard") ? (
+        <img
+          src={panel.img.src}
+          alt=""
+          className="block max-w-none"
+          // Grows with the free height, so tall phones get a bigger dashboard and not a bigger gap.
+          style={{ width: "max(100%, min(290%, 1200px, calc((100svh - 330px) * 2.317)))" }}
+        />
+      ) : (
+        <img src={panel.img.src} alt="" className="mx-auto block w-full max-w-[600px]" />
+      )}
+    </div>
   </div>
 );
 
@@ -302,9 +314,9 @@ const OverviewSection = () => {
       <div
         ref={outerRef}
         className="relative"
-        style={{ height: `calc(100vh + ${PANEL_COUNT * SPAN_VH}vh)` }}
+        style={{ height: `calc(100vh + ${PANEL_COUNT * (isMobileOverview ? SPAN_VH_MOBILE : SPAN_VH)}vh)` }}
       >
-        <div ref={stageWrapRef} className="sticky top-0 h-screen w-full overflow-hidden">
+        <div ref={stageWrapRef} className="sticky top-0 h-screen w-full max-lg:h-dvh overflow-hidden">
           {isMobileOverview ? (
             <div className="relative h-full w-full">
               {PANELS.map((panel, i) => (

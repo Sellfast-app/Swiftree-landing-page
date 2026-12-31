@@ -250,11 +250,11 @@ const IntroDesktop = ({ onOpen }: { onOpen: () => void }) => (
 );
 
 const IntroMobile = ({ onOpen }: { onOpen: () => void }) => (
-  <div className="flex flex-col px-5 pb-16 pt-24 sm:px-8 lg:hidden" style={{ background: INTRO.bg }}>
+  <div className="flex min-h-[100svh] flex-col justify-center px-5 pb-10 pt-20 sm:px-8 lg:hidden" style={{ background: INTRO.bg }}>
     <h2
       data-aos="fade-up"
       className="font-semibold"
-      style={{ color: INTRO.ink, fontSize: "clamp(34px, 9vw, 60px)", lineHeight: 1.08 }}
+      style={{ color: INTRO.ink, fontSize: "clamp(28px, 8.6vw, 52px)", lineHeight: 1.08 }}
     >
       {INTRO.heading.join(" ")}
     </h2>
@@ -262,7 +262,7 @@ const IntroMobile = ({ onOpen }: { onOpen: () => void }) => (
       data-aos="fade-up"
       data-aos-delay="80"
       className="mt-5"
-      style={{ color: INTRO.paraColor, fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.32 }}
+      style={{ color: "#5F6B64", fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.32 }}
     >
       {INTRO.para.join(" ")}
     </p>
@@ -273,14 +273,14 @@ const IntroMobile = ({ onOpen }: { onOpen: () => void }) => (
       style={{ fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.32 }}
     >
       <span style={{ color: INTRO.ink }}>{INTRO.taglineLead}</span>
-      <span style={{ color: INTRO.paraColor }}>{INTRO.taglineRest}</span>
+      <span style={{ color: "#5F6B64" }}>{INTRO.taglineRest}</span>
     </p>
     <button
       type="button"
       onClick={onOpen}
       data-aos="fade-up"
       data-aos-delay="200"
-      className={`${buttonClass} mt-8 h-[60px] gap-4 self-center rounded-[12px] px-7 text-[19px] sm:h-[68px] sm:text-[22px]`}
+      className={`${buttonClass} mt-8 h-[60px] gap-4 self-center rounded-[12px] px-7 text-[19px] max-[374px]:gap-3 max-[374px]:px-4 max-[374px]:text-[16px] sm:h-[68px] sm:text-[22px]`}
       style={buttonStyle(INTRO.btnFrom, INTRO.btnTo)}
     >
       Here&rsquo;s How You Get Started
@@ -432,18 +432,12 @@ const StepLayer = ({
     return () => cancelAnimationFrame(raf);
   }, [initial]);
 
-  const goPricing = useCallback(() => {
-    close();
-    window.setTimeout(() => {
-      document.getElementById("pricing")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 80);
-  }, [close]);
-
   const startLayout = layoutFor(initial);
 
   return (
     <div
       ref={rootRef}
+      data-lenis-prevent
       className="steps-layer-in fixed inset-0 z-[100]"
       style={{ backgroundColor: STEPS[initial].bg }}
       role="dialog"
@@ -573,12 +567,10 @@ const StepLayer = ({
                 ))}
               </p>
               <a
-                href="#pricing"
+                href="https://vendor.swiftree.app/signup"
+                target="_blank"
+                rel="noopener noreferrer"
                 tabIndex={active === k ? 0 : -1}
-                onClick={(e) => {
-                  e.preventDefault();
-                  goPricing();
-                }}
                 className={`${buttonClass} mt-[38.7px] gap-[18px] rounded-[12px]`}
                 style={buttonStyle(s.btnFrom, s.btnTo, {
                   width: 256,
@@ -668,12 +660,10 @@ const StepLayer = ({
                   {s.para.join(" ")}
                 </p>
                 <a
-                  href="#pricing"
+                  href="https://vendor.swiftree.app/signup"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   tabIndex={isActive ? 0 : -1}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    goPricing();
-                  }}
                   className={`${buttonClass} mt-6 h-[58px] gap-4 rounded-[12px] px-7 text-[19px] sm:h-[64px] sm:text-[21px]`}
                   style={buttonStyle(s.btnFrom, s.btnTo)}
                 >

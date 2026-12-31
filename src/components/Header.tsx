@@ -44,6 +44,17 @@ const Header = () => {
     };
   }, [isHome]);
 
+  // Lock background scroll for the mobile full-screen menu.
+  useEffect(() => {
+    if (!isMenuOpen) return;
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isMenuOpen]);
+
   const isLightPage = isAboutPage || (isHome && !overDark);
   
   // Text color classes based on page
@@ -59,10 +70,6 @@ const Header = () => {
     ? "text-gray-900 hover:bg-gray-100"  // Dark text, light hover for about page
     : "text-white hover:bg-green-light/50";  // White text for other pages
   
-  const mobileTextColorClass = isLightPage 
-    ? "text-gray-900 hover:text-green-600"  // Dark text for mobile on about page
-    : "text-foreground hover:text-green-primary";  // Default for other pages
-
   const pricingPlans = [
     {
       name: "Starter",
@@ -79,6 +86,7 @@ const Header = () => {
   ];
 
   return (
+    <>
     <header className={`fixed top-0 w-full bg-transparent backdrop-blur-md z-50 ${isLightPage ? '' : ''}`}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
@@ -152,63 +160,73 @@ const Header = () => {
               <Button
                 variant="ghost"
                 size="icon"
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                onClick={() => setIsMenuOpen(true)}
+                aria-label="Open menu"
+                aria-expanded={isMenuOpen}
                 className={isLightPage ? "hover:bg-gray-100 shadow-none" : "hover:bg-green-light/50"}
               >
-                {isMenuOpen ? (
-                  <X className={`h-6 w-6 ${isLightPage ? 'text-gray-900' : 'text-gray-900'}`} />
-                ) : (
-                  <Menu className={`h-6 w-6 ${isLightPage ? 'text-gray-900' : 'text-gray-900'}`} />
-                )}
+                <Menu className={`h-6 w-6 ${isLightPage ? 'text-gray-900' : 'text-white'}`} />
               </Button>
             </div>
         </div>
-         {/* Mobile Navigation */}
+      </div>
+    </header>
+
+         {/* Mobile Navigation. Kept outside <header>: its backdrop-blur would trap a fixed child inside the 64px bar. */}
          {isMenuOpen && (
-            <div className="md:hidden">
-              <div className={`px-2 pt-2 pb-3 space-y-1 ${isLightPage ? 'bg-white' : 'bg-background'} border-t ${isLightPage ? 'border-gray-200' : 'border-green-light/20'}`}>
+                   <div data-lenis-prevent className="fixed inset-0 z-[60] flex flex-col overflow-y-auto md:hidden animate-in fade-in-0 duration-300 bg-white">
+                     <div className="flex items-center justify-between px-5 pt-5 pb-4">
+                       <a href="/" onClick={() => setIsMenuOpen(false)} className="flex items-center">
+                         <img src="/lovable-uploads/logo1.png" alt="Swiftree" className="h-8 w-auto" />
+                       </a>
+                       <button type="button" onClick={() => setIsMenuOpen(false)} aria-label="Close menu" className="inline-flex h-10 w-10 items-center justify-center rounded-md hover:bg-gray-100">
+                         <X className="h-6 w-6" />
+                       </button>
+                     </div>
+                     <div className="flex-1 px-5 pb-8">
+                      <div className="px-2 pt-2 pb-3 space-y-1 bg-white border-t border-gray-200">
                 {/* <a
                   href="#features"
-                  className={`block px-3 py-2 text-base font-medium ${mobileTextColorClass} transition-colors`}
+                  className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-green-600 transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Features
                 </a> */}
                 <a
                   href="/about"
-                  className={`block px-3 py-2 text-base font-medium ${mobileTextColorClass} transition-colors ${isLightPage ? 'font-semibold text-green-600' : ''}`}
+                  className={`block px-3 py-2 text-base font-medium text-gray-900 hover:text-green-600 transition-colors ${isAboutPage ? 'font-semibold text-green-600' : ''}`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   About
                 </a>
                 <a
                   href="/privacy"
-                  className={`block px-3 py-2 text-base font-medium ${mobileTextColorClass} transition-colors`}
+                  className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-green-600 transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Privacy
                 </a>
                 {/* <a
                   href="/marketplace"
-                  className={`block px-3 py-2 text-base font-medium ${mobileTextColorClass} transition-colors`}
+                  className="block px-3 py-2 text-base font-medium text-gray-900 hover:text-green-600 transition-colors"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   Marketplace
                 </a> */}
                 <div className="px-3 py-2">
-                  <div className={`text-base font-medium ${isLightPage ? 'text-gray-900' : 'text-foreground'} mb-2`}>Pricing</div>
+                  <div className="text-base font-medium text-gray-900 mb-2">Pricing</div>
                   {pricingPlans.map((plan) => (
-                    <div key={plan.name} className={`ml-4 mb-3 p-3 ${isLightPage ? 'bg-gray-50' : 'bg-green-light/20'} rounded-lg ${isLightPage ? 'shadow-none' : ''}`}>
-                      <div className={`font-medium ${isLightPage ? 'text-gray-900' : ''}`}>{plan.name}</div>
+                    <div key={plan.name} className="ml-4 mb-3 p-3 bg-gray-50 rounded-lg shadow-none">
+                      <div className="font-medium text-gray-900">{plan.name}</div>
                       <div className="text-sm font-bold text-green-primary">{plan.price}</div>
-                      <div className={`text-sm ${isLightPage ? 'text-gray-700' : 'text-muted-foreground'}`}>{plan.description}</div>
+                      <div className="text-sm text-gray-700">{plan.description}</div>
                     </div>
                   ))}
                 </div>
                 <div className="px-3 py-2 space-y-2">
                   <Button 
                     variant="ghost" 
-                    className={`w-full justify-start ${isLightPage ? 'text-gray-900 hover:bg-gray-100 shadow-none' : 'hover:bg-green-light/50'}`} 
+                    className="w-full justify-start text-gray-900 hover:bg-gray-100 shadow-none" 
                     asChild
                   >
                     <a 
@@ -221,7 +239,7 @@ const Header = () => {
                     </a>
                   </Button>
                   <Button 
-                    className={`w-full bg-[#206730] hover:opacity-90 transition-opacity ${isLightPage ? 'shadow-none' : ''}`} 
+                    className="w-full bg-[#206730] hover:opacity-90 transition-opacity shadow-none" 
                     asChild
                   >
                     <a 
@@ -236,9 +254,9 @@ const Header = () => {
                 </div>
               </div>
             </div>
-          )}
-      </div>
-    </header>
+          </div>
+        )}
+    </>
   );
 };
 

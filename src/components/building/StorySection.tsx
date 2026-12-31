@@ -18,6 +18,8 @@ const FONT_PX = 73;
 const SCENE_COUNT = 3;
 /** Vertical scroll distance per scene, in viewport heights. */
 const SCENE_VH = 105;
+/** Shorter on mobile, where every scene is a full swipe or two. */
+const SCENE_VH_MOBILE = 72;
 /** Part of a scene span used by the typewriter. The rest slides to the next scene. */
 const TYPE_END = 0.8;
 const TYPE_T0 = 0.04;
@@ -185,7 +187,7 @@ const renderItem = (it: BuiltItem, key: number): ReactNode => {
           ...vars(it.t, it.f),
           width: `calc(${em(81)} * var(--on))`,
           height: 0,
-          marginLeft: `calc(${em(19)} * var(--on))`,
+          marginLeft: `calc(${em(19)} * var(--icon-gap, 1) * var(--on))`,
         }}
       >
         <img
@@ -206,7 +208,7 @@ const renderItem = (it: BuiltItem, key: number): ReactNode => {
         ...vars(it.t, it.f),
         width: `calc(${em(191)} * var(--on))`,
         height: 0,
-        marginLeft: `calc(${em(19)} * var(--on))`,
+        marginLeft: `calc(${em(19)} * var(--icon-gap, 1) * var(--on))`,
       }}
     >
       <img
@@ -304,6 +306,34 @@ const DesktopScene = ({
 
 /* ---------------- Mobile scenes ---------------- */
 
+/** Renders a scene as one flowing paragraph, so lines wrap to the phone width. */
+const renderFlow = (scene: BuiltScene): ReactNode[] => {
+  const items = scene.lines.flatMap((line, i): BuiltItem[] =>
+    i === 0 ? line : [{ kind: "text", chars: [{ ch: " ", t: 0 }], f: 0.01 }, ...line]
+  );
+  const out: ReactNode[] = [];
+  for (let i = 0; i < items.length; i++) {
+    const it = items[i];
+    const next = items[i + 1];
+    // Keep the comma on the same line as the icon before it.
+    if ((it.kind === "icon" || it.kind === "avatars") && next?.kind === "text" && next.chars[0].ch === ",") {
+      // A normal space replaces the icon margin, so an icon that starts a line is not indented.
+      out.push(" ");
+      out.push(
+        <span key={i} className="whitespace-nowrap">
+          {renderItem(it, 0)}
+          {renderItem({ ...next, chars: next.chars.slice(0, 1) }, 1)}
+        </span>
+      );
+      out.push(renderItem({ ...next, chars: next.chars.slice(1) }, i + 1));
+      i++;
+    } else {
+      out.push(renderItem(it, i));
+    }
+  }
+  return out;
+};
+
 const MobileScene = ({
   index,
   scene,
@@ -318,53 +348,49 @@ const MobileScene = ({
   return (
     <div
       ref={sceneRef}
-      className="relative flex min-h-[100svh] w-screen shrink-0 flex-col items-center justify-center overflow-hidden px-5 pb-8 pt-24 sm:px-8 story-scene-mobile"
+      className="relative flex h-full w-screen shrink-0 flex-col items-center overflow-hidden px-5 pt-20 sm:px-8 story-scene-mobile"
     >
       <div
-        className="w-full font-semibold text-[#468462]"
-        style={{ fontSize: "clamp(30px, 8vw, 40px)", lineHeight: 1.2 }}
+        className="my-auto w-full font-semibold text-[#468462]"
+        style={{ fontSize: "clamp(27px, min(9.2vw, 4.9vh), 54px)", lineHeight: 1.3, "--icon-gap": 0 } as CSSProperties}
       >
-        {scene.lines.map((line, li) => (
-          <div key={li} className="mb-1">
-            {line.map((it, ii) => renderItem(it, ii))}
-          </div>
-        ))}
+        {renderFlow(scene)}
       </div>
 
       {index === 0 && (
-        <div className="relative mt-6 w-full" style={{ aspectRatio: "1547 / 457" }}>
+        <div className="relative -mx-5 w-screen shrink-0 sm:-mx-8" style={{ aspectRatio: "1547 / 457" }}>
           <img
             ref={refs.frontPlane}
             src="/building/aircraft.svg"
             alt=""
-            className="absolute inset-0 w-full max-w-none opacity-0 will-change-transform"
+            className="absolute bottom-0 left-0 w-full max-w-none opacity-0 will-change-transform"
           />
           <img
             ref={refs.risePlane}
             src="/building/airplane-rise.svg"
             alt=""
-            className="absolute inset-0 w-full max-w-none opacity-0 will-change-transform"
+            className="absolute bottom-0 left-0 w-full max-w-none opacity-0 will-change-transform"
           />
         </div>
       )}
 
       {index === 1 && (
-        <div className="mt-6 w-full">
+        <div className="-mx-5 w-screen shrink-0 sm:-mx-8">
           <img
             src="/building/runway.svg"
             alt=""
-            className="w-full max-w-none"
+            className="block w-full max-w-none"
           />
         </div>
       )}
 
       {index === 2 && (
-        <div className="mt-6 flex w-full items-end justify-between">
-          <img src="/building/boxes-woman.svg" alt="" className="w-[50%] max-w-none" />
+        <div className="flex w-full shrink-0 items-end justify-between">
+          <img src="/building/boxes-woman.svg" alt="" className="block w-[56%] max-w-none" />
           <img
             src="/building/megaphone-woman.svg"
             alt=""
-            className="mb-[5%] w-[40%] max-w-none"
+            className="block w-[40%] max-w-none"
           />
         </div>
       )}
@@ -466,9 +492,9 @@ const StorySection = () => {
       <div
         ref={outerRef}
         className="relative"
-        style={{ height: `calc(100vh + ${SCENE_COUNT * SCENE_VH}vh)` }}
+        style={{ height: `calc(100vh + ${SCENE_COUNT * (isMobile ? SCENE_VH_MOBILE : SCENE_VH)}vh)` }}
       >
-        <div ref={stageWrapRef} className="sticky top-0 h-screen w-full overflow-hidden">
+        <div ref={stageWrapRef} className="sticky top-0 h-screen w-full max-lg:h-dvh overflow-hidden">
           {isMobile ? (
             <div ref={trackRef} className="flex h-full w-max items-start will-change-transform">
               {SCENES.map((scene, i) => (

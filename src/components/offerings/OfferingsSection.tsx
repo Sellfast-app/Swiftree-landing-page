@@ -20,6 +20,8 @@ const DESIGN_H = 1117;
 const PANEL_COUNT = 4;
 /** Vertical scroll span of one panel, in viewport heights. */
 const SPAN_VH = 85;
+const SPAN_VH_MOBILE = 70;
+const DESKTOP_QUERY = "(min-width: 1024px)";
 /** Part of a span used by the ring fill. The rest slides to the next panel. */
 const HOLD = 0.8;
 const RING_R = 30;
@@ -197,7 +199,7 @@ const Button = ({
   };
   if (href) {
     return (
-      <a href={href} className={cls} style={st}>
+      <a href={href} target="_blank" rel="noopener noreferrer" className={cls} style={st}>
         {children}
         <ArrowRight className="h-[22px] w-[22px] transition-transform duration-200 group-hover:translate-x-1" strokeWidth={2} />
       </a>
@@ -309,7 +311,7 @@ const CategoryPanel = ({ cat }: { cat: Category }) => (
     </div>
     <Button
       data={cat}
-      href="#pricing"
+      href="https://vendor.swiftree.app/signup"
       className="absolute"
       style={{ left: cat.btn.x, top: cat.btn.y, width: cat.btn.w, height: cat.btn.h, fontSize: 28, fontWeight: 500 }}
     >
@@ -338,70 +340,6 @@ const CategoryPanel = ({ cat }: { cat: Category }) => (
 
 /* ---------------- Mobile ---------------- */
 
-const MobileStrip = ({ active, onJump }: { active: number; onJump: JumpFn }) => (
-  <div className="mt-7 flex flex-wrap items-center gap-3">
-    {CATEGORIES.map((c, i) => {
-      const isActive = i === active;
-      return (
-        <button
-          key={c.id}
-          type="button"
-          onClick={() => onJump(i)}
-          className="flex items-center"
-          aria-label={`Show ${c.label}`}
-        >
-          <span className="relative flex h-[46px] w-[46px] shrink-0 items-center justify-center">
-            <svg viewBox="0 0 66 66" className="absolute inset-0 h-full w-full" style={{ transform: "rotate(-90deg)" }}>
-              <circle
-                cx="33"
-                cy="33"
-                r={RING_R}
-                fill="none"
-                stroke="#fff"
-                strokeWidth={isActive ? 6 : 2}
-                strokeOpacity={isActive ? 1 : 0.6}
-                strokeDasharray={isActive ? undefined : RING_C}
-                strokeDashoffset={isActive ? 0 : RING_C}
-              />
-            </svg>
-            <span
-              className="relative text-white"
-              style={{ fontSize: 20, lineHeight: 1, fontWeight: isActive ? 700 : 600, opacity: isActive ? 1 : 0.7 }}
-            >
-              {c.num}
-            </span>
-          </span>
-          {isActive && (
-            <span
-              className="ml-2 font-medium text-white"
-              style={{ fontSize: "clamp(18px, 4.6vw, 24px)", lineHeight: 1.1 }}
-            >
-              {c.label}
-            </span>
-          )}
-        </button>
-      );
-    })}
-  </div>
-);
-
-const MobileArt = ({ cat }: { cat: Category }) => (
-  <div className="relative mt-auto w-[calc(100%+2.5rem)] -mx-5 sm:w-[calc(100%+4rem)] sm:-mx-8">
-    <img src={cat.phone.src} alt="" className="pointer-events-none relative z-0 ml-auto -mr-[6%] block w-[58%] max-w-none select-none" />
-    <div className="relative z-10 -mt-[9%] flex w-[104%] -ml-[2%] items-end justify-between">
-      {cat.art.map((a) => (
-        <img
-          key={a.src}
-          src={a.src}
-          alt=""
-          className="pointer-events-none h-auto max-w-none shrink select-none"
-          style={{ width: `${(a.w / 1728) * 100}%` }}
-        />
-      ))}
-    </div>
-  </div>
-);
-
 const MobileIntro = ({ onOpen }: { onOpen: () => void }) => (
   <div
     className="flex min-h-[100svh] flex-col overflow-hidden px-5 pb-0 pt-24 sm:px-8 lg:hidden"
@@ -414,7 +352,7 @@ const MobileIntro = ({ onOpen }: { onOpen: () => void }) => (
       {INTRO.heading.join(" ")}
     </h2>
     <p
-      className="mt-4 max-w-[560px] font-medium text-white/60"
+      className="mt-4 max-w-[560px] font-medium text-white/90"
       style={{ fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.3 }}
     >
       {INTRO.para.join(" ")}
@@ -422,7 +360,7 @@ const MobileIntro = ({ onOpen }: { onOpen: () => void }) => (
     <Button
       data={INTRO}
       onClick={onOpen}
-      className="mt-6 h-[60px] w-full max-w-[340px] px-5 text-[19px] font-medium sm:h-[68px] sm:max-w-[420px] sm:text-[22px]"
+      className="mt-6 h-[60px] w-full max-w-[340px] px-5 text-[19px] font-medium max-[374px]:text-[16px] sm:h-[68px] sm:max-w-[420px] sm:text-[22px]"
     >
       Here&rsquo;s What We&rsquo;re Offering
     </Button>
@@ -430,52 +368,136 @@ const MobileIntro = ({ onOpen }: { onOpen: () => void }) => (
       <img
         src="/offerings/intro-route.svg"
         alt=""
-        data-aos="fade-up"
         className="pointer-events-none block w-full max-w-none select-none"
       />
     </div>
   </div>
 );
 
-const MobileOffers = ({
-  jumpRefs,
-  onJump,
-}: {
-  jumpRefs: MutableRefObject<(HTMLDivElement | null)[]>;
-  onJump: JumpFn;
-}) => (
-  <div className="lg:hidden flex h-screen w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden">
-    {CATEGORIES.map((cat, i) => (
-      <div
-        key={cat.id}
-        ref={(el) => {
-          jumpRefs.current[i] = el;
-        }}
-        className="flex h-screen w-screen shrink-0 snap-start flex-col overflow-hidden px-5 pb-0 pt-24 sm:px-8"
-        style={{ background: cat.bg }}
+/** One offer on a phone: text on top, the phone and the illustrations standing on the base. */
+const MobileCategoryPanel = ({ cat }: { cat: Category }) => (
+  <div className="relative flex h-full w-full shrink-0 flex-col overflow-hidden pt-[142px]" style={{ background: cat.bg }}>
+    <div className="shrink-0 px-5 sm:px-8">
+      <h2
+        className="font-semibold tracking-[-0.01em] text-white"
+        style={{ fontSize: "clamp(34px, 10.4vw, 72px)", lineHeight: 1.08 }}
       >
-        <h2
-          className="font-semibold tracking-[-0.01em] text-white"
-          style={{ fontSize: "clamp(38px, 10.5vw, 72px)", lineHeight: 1.12 }}
+        {cat.titleLines.map((l) => (
+          <div key={l}>{l}</div>
+        ))}
+      </h2>
+      <p
+        className="mt-3 max-w-[560px] font-medium text-white/95"
+        style={{ fontSize: "clamp(16px, 4.3vw, 26px)", lineHeight: 1.3 }}
+      >
+        {cat.para.join(" ")}
+      </p>
+      <Button
+        data={cat}
+        href="https://vendor.swiftree.app/signup"
+        className="mt-5 h-[54px] px-7 text-[18px] font-medium sm:h-[64px] sm:text-[21px]"
+      >
+        Learn more
+      </Button>
+    </div>
+
+    {/* mt-auto keeps the art on the base; short screens crop the phone instead of leaving a gap. */}
+    <div className="relative mt-auto shrink-0 pt-6">
+      <img
+        src={cat.phone.src}
+        alt=""
+        className="pointer-events-none mx-auto block max-w-none select-none"
+        style={{ width: "max(68%, min(88%, calc((100svh - 400px) * 0.66)))" }}
+      />
+    </div>
+    <div className="pointer-events-none absolute bottom-0 flex w-[136%] items-end justify-between" style={{ marginLeft: "-18%" }}>
+      {cat.art.map((a) => (
+        <img
+          key={a.src}
+          src={a.src}
+          alt=""
+          className="block h-auto max-w-none select-none"
+          style={{ width: `${(a.w / DESIGN_W) * 100}%` }}
+        />
+      ))}
+    </div>
+  </div>
+);
+
+type StripRefs = {
+  ring: MutableRefObject<(SVGCircleElement | null)[]>;
+  track: MutableRefObject<(SVGCircleElement | null)[]>;
+  num: MutableRefObject<(HTMLSpanElement | null)[]>;
+  labelWrap: MutableRefObject<(HTMLSpanElement | null)[]>;
+  labelInner: MutableRefObject<(HTMLSpanElement | null)[]>;
+};
+
+/** Phone-sized number strip. The scroll loop drives it exactly like the desktop one. */
+const MobileStrip = ({ refs, onJump }: { refs: StripRefs; onJump: JumpFn }) => (
+  <div className="absolute left-5 top-[84px] z-10 flex items-center gap-[1.6vw] sm:left-8">
+    {CATEGORIES.map((c, i) => (
+      <button key={c.id} type="button" onClick={() => onJump(i)} className="flex items-center" aria-label={`Show ${c.label}`}>
+        <span
+          className="relative flex shrink-0 items-center justify-center"
+          style={{ width: "clamp(32px, 10.2vw, 54px)", height: "clamp(32px, 10.2vw, 54px)" }}
         >
-          {cat.titleLines.join(" ")}
-        </h2>
-        <p
-          className="mt-4 max-w-[560px] font-medium text-white/60"
-          style={{ fontSize: "clamp(17px, 4.4vw, 26px)", lineHeight: 1.3 }}
+          <svg viewBox="0 0 66 66" className="absolute inset-0 h-full w-full" style={{ transform: "rotate(-90deg)" }}>
+            <circle
+              ref={(el) => {
+                refs.track.current[i] = el;
+              }}
+              cx="33"
+              cy="33"
+              r={RING_R}
+              fill="none"
+              stroke="#fff"
+              strokeWidth={2}
+              strokeOpacity={0.6}
+            />
+            <circle
+              ref={(el) => {
+                refs.ring.current[i] = el;
+              }}
+              cx="33"
+              cy="33"
+              r={RING_R}
+              fill="none"
+              stroke="#fff"
+              strokeWidth={6}
+              strokeLinecap="round"
+              strokeDasharray={RING_C}
+              strokeDashoffset={RING_C}
+              style={{ opacity: 0 }}
+            />
+          </svg>
+          <span
+            ref={(el) => {
+              refs.num.current[i] = el;
+            }}
+            className="relative text-white"
+            style={{ fontSize: "clamp(14px, 4.4vw, 23px)", lineHeight: 1, fontWeight: 700 }}
+          >
+            {c.num}
+          </span>
+        </span>
+        <span
+          ref={(el) => {
+            refs.labelWrap.current[i] = el;
+          }}
+          className="overflow-hidden whitespace-nowrap text-left"
+          style={{ width: 0, opacity: 0 }}
         >
-          {cat.para.join(" ")}
-        </p>
-        <Button
-          data={cat}
-          href="#pricing"
-          className="mt-6 h-[58px] self-start px-7 text-[19px] font-medium sm:h-[64px] sm:text-[21px]"
-        >
-          Learn more
-        </Button>
-        <MobileStrip active={i} onJump={onJump} />
-        <MobileArt cat={cat} />
-      </div>
+          <span
+            ref={(el) => {
+              refs.labelInner.current[i] = el;
+            }}
+            className="inline-block font-medium text-white will-change-transform"
+            style={{ fontSize: "clamp(11.5px, 3.6vw, 22px)", lineHeight: 1.2 }}
+          >
+            {c.label}
+          </span>
+        </span>
+      </button>
     ))}
   </div>
 );
@@ -489,9 +511,19 @@ const OfferingsSection = () => {
   const stickyRef = useRef<HTMLDivElement>(null);
   const stageWrapRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
-  const mobileRefs = useRef<(HTMLDivElement | null)[]>([]);
+  // Only one stage is mounted at a time, so both can share the refs and the scroll loop.
+  const [isDesktop, setIsDesktop] = useState(
+    () => typeof window === "undefined" || window.matchMedia(DESKTOP_QUERY).matches
+  );
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_QUERY);
+    const onChange = () => setIsDesktop(mq.matches);
+    onChange();
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
 
-  // Animated strip refs (desktop)
+  // Animated strip refs
   const ringRefs = useRef<(SVGCircleElement | null)[]>([]);
   const trackRingRefs = useRef<(SVGCircleElement | null)[]>([]);
   const numRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -528,7 +560,7 @@ const OfferingsSection = () => {
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [open]);
+  }, [open, isDesktop]);
 
   // Layer scroll progress: horizontal track, background color, ring fill,
   // label open/close.
@@ -563,7 +595,9 @@ const OfferingsSection = () => {
       const slideLin = isLast ? 0 : clamp01((s - HOLD) / (1 - HOLD));
       const slide = easeInOutCubic(slideLin);
 
-      track.style.transform = `translate3d(${(-(idx + slide) * DESIGN_W).toFixed(2)}px, 0, 0)`;
+      track.style.transform = isDesktop
+        ? `translate3d(${(-(idx + slide) * DESIGN_W).toFixed(2)}px, 0, 0)`
+        : `translate3d(${(-(idx + slide) * 100).toFixed(3)}%, 0, 0)`;
 
       const bg = isLast ? BG_COLORS[idx] : mix(BG_COLORS[idx], BG_COLORS[idx + 1], slide);
       sticky.style.backgroundColor = bg;
@@ -620,18 +654,14 @@ const OfferingsSection = () => {
 
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [open]);
+  }, [open, isDesktop]);
 
   const jump: JumpFn = (index) => {
-    if (window.matchMedia("(min-width: 1024px)").matches) {
-      const scroller = scrollerRef.current;
-      if (!scroller) return;
-      const max = scroller.scrollHeight - scroller.clientHeight;
-      const p = index / PANEL_COUNT;
-      scroller.scrollTo({ top: p * max + (index === 0 ? 1 : 2), behavior: "smooth" });
-    } else {
-      mobileRefs.current[index]?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
+    const max = scroller.scrollHeight - scroller.clientHeight;
+    const p = index / PANEL_COUNT;
+    scroller.scrollTo({ top: p * max + (index === 0 ? 1 : 2), behavior: "smooth" });
   };
 
   return (
@@ -644,7 +674,7 @@ const OfferingsSection = () => {
 
       {/* The 4 offer panels: full-screen layer, shown only after the button click */}
       {open && (
-        <div className="offer-layer-in fixed inset-0 z-[100]" style={{ background: BG_COLORS[0] }} role="dialog" aria-modal="true" aria-label="What we're offering">
+        <div data-lenis-prevent className="offer-layer-in fixed inset-0 z-[100]" style={{ background: BG_COLORS[0] }} role="dialog" aria-modal="true" aria-label="What we're offering">
           <button
             type="button"
             onClick={close}
@@ -660,7 +690,8 @@ const OfferingsSection = () => {
             style={{ scrollbarWidth: "thin" }}
           >
             {/* Desktop: sticky stage with a horizontal track */}
-            <div className="relative hidden lg:block" style={{ height: `calc(100vh + ${PANEL_COUNT * SPAN_VH}vh)` }}>
+            {isDesktop && (
+            <div className="relative" style={{ height: `calc(100vh + ${PANEL_COUNT * SPAN_VH}vh)` }}>
               <div
                 ref={stickyRef}
                 className="sticky top-0 h-screen w-full overflow-hidden"
@@ -766,9 +797,34 @@ const OfferingsSection = () => {
                 </div>
               </div>
             </div>
+            )}
 
-            {/* Mobile: the 4 panels stacked inside the layer */}
-            <MobileOffers jumpRefs={mobileRefs} onJump={jump} />
+            {/* Mobile: the same scroll-driven track and number strip, laid out for a phone */}
+            {!isDesktop && (
+              <div className="relative" style={{ height: `calc(100vh + ${PANEL_COUNT * SPAN_VH_MOBILE}vh)` }}>
+                <div
+                  ref={stickyRef}
+                  className="sticky top-0 h-screen w-full overflow-hidden max-lg:h-dvh"
+                  style={{ backgroundColor: BG_COLORS[0] }}
+                >
+                  <div ref={trackRef} className="flex h-full w-full will-change-transform">
+                    {CATEGORIES.map((cat) => (
+                      <MobileCategoryPanel key={cat.id} cat={cat} />
+                    ))}
+                  </div>
+                  <MobileStrip
+                    refs={{
+                      ring: ringRefs,
+                      track: trackRingRefs,
+                      num: numRefs,
+                      labelWrap: labelWrapRefs,
+                      labelInner: labelInnerRefs,
+                    }}
+                    onJump={jump}
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 /**
  * "Discover more with Swiftree" section, below the overview section.
@@ -19,6 +19,7 @@ const DESIGN_H = 1117;
 const PANEL_COUNT = 3;
 /** Vertical scroll distance per panel, in viewport heights. */
 const SPAN_VH = 85;
+const SPAN_VH_MOBILE = 65;
 /** Part of a span held on the panel. The rest fades to the next panel. */
 const HOLD = 0.7;
 /** Small vertical travel (px) during a panel fade. */
@@ -28,6 +29,8 @@ const BLUE_BG = "#EBF1FF";
 const GREEN_BG = "#F2FFF5";
 const NAVY = "#00216A";
 const BLUE_PARA = "#7F91BA";
+/** Darker on mobile, where the text is small. */
+const BLUE_PARA_MOBILE = "#4F6396";
 const INK_GREEN = "#005124";
 const PARA_GREEN = "#83AF95";
 
@@ -310,9 +313,9 @@ const renderSleepItem = (it: BuiltItem, key: number): ReactNode => {
       key={key}
       className="relative inline-block"
       style={{
-        width: "calc((162px + 54px * (var(--e0, 0) + var(--e1, 0) + var(--e2, 0))) * var(--pill-scale, 1))",
+        width: "calc((162px + 54px * var(--pill-open, calc(var(--e0, 0) + var(--e1, 0) + var(--e2, 0)))) * var(--pill-scale, 1))",
         height: 0,
-        marginLeft: "calc(19px * var(--pill-scale, 1))",
+        marginLeft: "calc(var(--pill-gap, 19px) * var(--pill-scale, 1))",
         marginRight: "calc(4px * var(--pill-scale, 1))",
       }}
     >
@@ -492,33 +495,67 @@ const mobileStacked = (bg: string, first: boolean): CSSProperties => ({
   willChange: "opacity, transform",
 });
 
+/** The desktop art split into single items, spread around the heading. w is in vw; x and top in % of the panel. */
+const MOBILE_ITEMS: { name: string; w: number; top: number; left?: number; right?: number }[] = [
+  { name: "notebook", w: 29, top: 13, left: 6 },
+  { name: "plate", w: 37, top: 11.5, right: 5 },
+  { name: "hotdog", w: 35, top: 32, left: 5 },
+  { name: "banana", w: 27, top: 31, right: 10 },
+  { name: "sneaker", w: 35, top: 58, left: 5 },
+  { name: "scarf", w: 37, top: 58, right: 4 },
+  { name: "tickets", w: 54, top: 77, left: 4 },
+  { name: "vial", w: 19, top: 76, right: 15 },
+];
+
 const MobileDiscoverPanel = ({ panelRef, first }: PanelProps) => (
-  <div ref={panelRef} className="absolute inset-0 overflow-hidden px-5 pt-16" style={mobileStacked(BLUE_BG, first)}>
-    <h2 className="font-semibold" style={{ fontSize: "clamp(30px, 8vw, 46px)", lineHeight: "1.1", letterSpacing: 1.2, color: NAVY }}>
-      Discover more with Swiftree
+  <div ref={panelRef} className="absolute inset-0 overflow-hidden" style={mobileStacked(BLUE_BG, first)}>
+    {MOBILE_ITEMS.map((it) => (
+      <img
+        key={it.name}
+        src={`/discover/items/${it.name}.svg`}
+        alt=""
+        draggable={false}
+        className="pointer-events-none absolute h-auto max-w-none select-none"
+        style={{
+          top: `${it.top}%`,
+          left: it.left === undefined ? undefined : `${it.left}%`,
+          right: it.right === undefined ? undefined : `${it.right}%`,
+          width: `min(${it.w}vw, ${it.w * 0.5}vh)`,
+        }}
+      />
+    ))}
+    <h2
+      className="absolute inset-x-5 top-[51%] -translate-y-1/2 text-center font-semibold"
+      style={{ fontSize: "clamp(30px, 8.6vw, 60px)", lineHeight: "1.1", color: NAVY }}
+    >
+      Discover more
+      <br />
+      with Swiftree
     </h2>
-    <img src="/discover/items.svg" alt="" className="mt-6 w-full max-w-none" />
   </div>
 );
 
 const MobileMarketplacePanel = ({ panelRef, first }: PanelProps) => (
-  <div ref={panelRef} className="absolute inset-0 overflow-hidden px-5 pt-16" style={mobileStacked(BLUE_BG, first)}>
-    <h2 className="font-semibold" style={{ fontSize: "clamp(30px, 8vw, 46px)", lineHeight: "1.1", letterSpacing: 1.2, color: NAVY }}>
+  <div ref={panelRef} className="absolute inset-0 flex flex-col overflow-hidden px-5 pt-20" style={mobileStacked(BLUE_BG, first)}>
+    <h2 className="font-semibold" style={{ fontSize: "clamp(28px, 8.6vw, 52px)", lineHeight: "1.1", color: NAVY }}>
       <div>Great businesses</div>
       <div>deserve to be</div>
       <div>discovered.</div>
     </h2>
-    <p className="mt-4 font-normal" style={{ fontSize: "clamp(16px, 4vw, 22px)", lineHeight: "1.3", letterSpacing: 1.4, color: BLUE_PARA }}>
+    <p className="mt-4 font-normal" style={{ fontSize: "clamp(16px, 4.2vw, 22px)", lineHeight: "1.35", color: BLUE_PARA_MOBILE }}>
       Your next favourite store, meal or experience could be just around the corner.
     </p>
     <a
       href="/marketplace"
-      className="mt-6 inline-flex h-[56px] items-center rounded-[12px] px-6 text-[18px] font-medium text-white"
+      className="mt-6 inline-flex h-[56px] w-fit shrink-0 items-center rounded-[12px] px-6 text-[18px] font-medium text-white"
       style={{ background: "linear-gradient(180deg,#0B2F76 0%,#123C98 20%,#0D3AA2 78%,#052060 100%)" }}
     >
       Explore the marketplace
     </a>
-    <img src="/discover/marketplace.svg" alt="" className="mt-6 w-full max-w-none" />
+    {/* Flush with the bottom right corner, as on desktop. */}
+    <div className="-mr-5 mt-auto shrink-0 pt-6">
+      <img src="/discover/marketplace.svg" alt="" loading="lazy" width={811} height={763} className="block h-auto max-w-none" style={{ width: "max(100%, min(150%, calc((100svh - 420px) * 1.063)))" }} />
+    </div>
   </div>
 );
 
@@ -527,35 +564,45 @@ const MobileSleepPanel = ({
   first,
   typedRef,
 }: PanelProps & { typedRef: (el: HTMLDivElement | null) => void }) => (
-  <div ref={panelRef} className="absolute inset-0 overflow-hidden px-5 pt-16" style={mobileStacked(GREEN_BG, first)}>
-    <h2 className="flex items-center gap-2 font-semibold" style={{ fontSize: "clamp(30px, 8vw, 46px)", lineHeight: "1.1", letterSpacing: 0.6, color: INK_GREEN }}>
-      Sell while you sleep
-      <Moon className="h-[1.05em] w-auto shrink-0" />
+  <div ref={panelRef} className="absolute inset-0 flex flex-col overflow-hidden px-5 pt-20" style={mobileStacked(GREEN_BG, first)}>
+    <h2 className="font-semibold" style={{ fontSize: "clamp(28px, 8vw, 46px)", lineHeight: "1.1", letterSpacing: 0.2, color: INK_GREEN }}>
+      Sell while you{" "}
+      <span className="whitespace-nowrap">
+        sleep <Moon className="inline-block h-[1em] w-auto align-[-0.12em]" />
+      </span>
     </h2>
     <div
       ref={typedRef}
       className="mt-4 font-normal"
-      style={{ maxWidth: "calc(100vw - 40px)", fontSize: "clamp(16px, 4vw, 22px)", lineHeight: "1.35", letterSpacing: 1.4, "--pill-scale": 0.55 } as CSSProperties }
+      style={{ maxWidth: "calc(100vw - 40px)", fontSize: "clamp(16px, 4vw, 22px)", lineHeight: 1.75, letterSpacing: 0.2, "--pill-scale": 0.45, "--pill-open": 1, "--pill-gap": "0px" } as CSSProperties }
     >
-      {SLEEP_LINES.map((l, li) => (
-        <div key={li} style={{ height: "1.35em" }}>
-          {l.map((it, ii) => renderSleepItem(it, ii))}
-        </div>
-      ))}
+      {/* Flows as one paragraph, so lines wrap to any phone width. */}
+      {SLEEP_LINES.map((l, li) => {
+        const pillAt = l.findIndex((it) => it.kind === "pill");
+        const flowing = pillAt < 0 ? l : l.slice(0, pillAt);
+        return (
+          <Fragment key={li}>
+            {flowing.map((it, ii) => renderSleepItem(it, ii))}
+            {/* A normal space before the pill; the full stop stays on its line. */}
+            {pillAt >= 0 && " "}
+            {pillAt >= 0 && (
+              <span className="whitespace-nowrap">{l.slice(pillAt).map((it, ii) => renderSleepItem(it, ii))}</span>
+            )}{" "}
+          </Fragment>
+        );
+      })}
     </div>
     <a
       href="https://vendor.swiftree.app/signup"
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-6 inline-flex h-[52px] items-center rounded-[14px] px-5 text-[18px] font-normal text-white"
+      className="mt-5 inline-flex h-[52px] w-fit shrink-0 items-center rounded-[14px] px-5 text-[18px] font-normal text-white"
       style={{ background: "linear-gradient(180deg,#10882B 0%,#06802A 22%,#04741D 62%,#055E1B 100%)" }}
     >
       Explore WhatsApp AI
     </a>
-    <div className="mt-6 sleep-svg-stack flex flex-col items-center gap-4">
-      <img src="/discover/truck.svg" alt="" className="h-auto w-auto max-h-[96px]" />
-      <img src="/discover/wa-group.svg" alt="" className="h-auto w-auto max-h-[156px]" />
-      <img src="/discover/phone.svg" alt="" className="h-auto w-auto max-h-[196px]" />
+    <div className="mt-auto shrink-0 pt-6">
+      <img src="/discover/phone.svg" alt="" className="mx-auto block w-full max-w-[600px]" />
     </div>
   </div>
 );
@@ -664,9 +711,9 @@ const DiscoverSection = () => {
       <div
         ref={outerRef}
         className="relative"
-        style={{ height: `calc(100vh + ${PANEL_COUNT * SPAN_VH}vh)` }}
+        style={{ height: `calc(100vh + ${PANEL_COUNT * (isMobileDiscover ? SPAN_VH_MOBILE : SPAN_VH)}vh)` }}
       >
-        <div ref={stageWrapRef} className="sticky top-0 h-screen w-full overflow-hidden">
+        <div ref={stageWrapRef} className="sticky top-0 h-screen w-full max-lg:h-dvh overflow-hidden">
           {isMobileDiscover ? (
             <div className="relative h-full w-full">
               <MobileDiscoverPanel

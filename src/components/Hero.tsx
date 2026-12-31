@@ -132,25 +132,25 @@ const Hero = () => {
         </ScaledBox>
 
         {/* ---------------- Mobile / tablet ---------------- */}
-        <div className="lg:hidden">
-          <div className="px-5 pb-8 pt-24 sm:px-8">
-            <h1 className="text-[clamp(34px,8.6vw,58px)] font-semibold leading-[1.12] tracking-[-0.03em] text-[#005124]">
+        <div className="flex h-[100svh] min-h-[640px] flex-col overflow-hidden lg:hidden">
+          <div className="relative z-10 shrink-0 px-5 pt-24 sm:px-8">
+            <h1 className="text-[clamp(32px,9.4vw,58px)] font-semibold leading-[1.12] tracking-[-0.03em] text-[#005124]">
               <span className="inline-flex items-center rounded-[0.32em] border border-[#97E6A8] bg-[#D4FFDD] px-[0.32em] leading-[1.42] text-[#4FCA6A]">
                 Commerce
               </span>{" "}
               without the complications.
             </h1>
-            <p className="mt-5 max-w-[560px] text-[16px] leading-[1.75] text-[#8F9893] sm:text-[18px]">
+            <p className="mt-5 max-w-[560px] text-[16px] leading-[1.6] text-[#5F6B64] sm:text-[18px]">
               Whether you&rsquo;re launching a dream store or shopping for your next favorite brand,
               Swiftree makes it easy. Build your shop, reach new customers, and handle orders
               effortlessly, <span className="font-medium text-[#005124]">all in one spot.</span>
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-4">
+            <div className="mt-6 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 sm:flex sm:gap-4">
               <a
                 href="https://vendor.swiftree.app/signup"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex h-[54px] items-center gap-2.5 rounded-[10px] bg-[#206730] px-6 text-[18px] font-medium text-white transition-colors hover:bg-[#1a5628]"
+                className="flex h-[54px] items-center justify-center gap-2.5 rounded-[12px] bg-[#206730] px-4 text-[16px] sm:px-6 sm:text-[18px] font-medium text-white transition-colors hover:bg-[#1a5628]"
               >
                 Get started
                 <ArrowRight className="h-5 w-5" strokeWidth={2.2} />
@@ -158,19 +158,22 @@ const Hero = () => {
               <button
                 type="button"
                 onClick={() => setIsVideoOpen(true)}
-                className="flex h-[54px] items-stretch overflow-hidden rounded-[12px] border border-[#E6E6E6] bg-white text-[18px] font-medium text-[#123D00]"
+                className="flex h-[54px] items-stretch overflow-hidden rounded-[12px] border border-[#E6E6E6] bg-white text-[16px] font-medium text-[#123D00] sm:text-[18px]"
               >
-                <span className="flex w-[62px] items-center justify-center border-r border-[#E6E6E6]">
+                <span className="flex w-[46px] shrink-0 items-center sm:w-[62px] justify-center border-r border-[#E6E6E6]">
                   <CameraIcon className="h-6 w-6" />
                 </span>
-                <span className="flex items-center px-5">Book a Demo</span>
+                <span className="flex flex-1 items-center justify-center whitespace-nowrap px-2 sm:px-5">Book a Demo</span>
               </button>
             </div>
           </div>
 
-          <ScaledBox width={1430} height={935} className="mt-2">
-            <MapPanel />
-          </ScaledBox>
+          {/* Zoomed in on Africa and the phone card, standing on the base of the screen. */}
+          <div className="-ml-[86%] mt-auto w-[200%] shrink-0 sm:-ml-[45%] sm:w-[145%]">
+            <ScaledBox width={1430} height={935}>
+              <MapPanel />
+            </ScaledBox>
+          </div>
         </div>
       </section>
 
