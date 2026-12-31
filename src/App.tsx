@@ -11,6 +11,7 @@ import StorefrontRedirect from "./pages/StorefrontRedirects";
 import PrivacyPage from "./pages/Privacy";
 import SalesPage from "./pages/Sales";
 import Marketplace from "./pages/Marketplace";
+import NewYearConfetti from "@/components/NewYearConfetti";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <NewYearConfetti />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
