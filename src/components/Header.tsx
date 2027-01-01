@@ -36,6 +36,13 @@ const Header = () => {
         const r = el.getBoundingClientRect();
         if (r.top <= 64 && r.bottom > 64) dark = true;
       });
+      // Dark cards on a light section count only when they fill the width, as on phones,
+      // and once they reach the middle of the bar, where the logo and menu icon sit.
+      document.querySelectorAll("[data-dark-card]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const fillsWidth = r.left <= 28 && r.right >= document.documentElement.clientWidth - 28;
+        if (fillsWidth && r.top <= 32 && r.bottom > 32) dark = true;
+      });
       setOverDark(dark);
     };
     onScroll();

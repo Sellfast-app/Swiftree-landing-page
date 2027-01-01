@@ -130,7 +130,7 @@ const Footer = () => {
           {/* Bottom Bar */}
           <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
             <div className="text-white/60 text-sm text-center md:text-left">
-              © 2025 Swiftree. All rights reserved. Made with ❤️ in Nigeria.
+              © {new Date().getFullYear()} Swiftree. All rights reserved. Made with ❤️ in Nigeria.
             </div>
             <div className="flex flex-wrap justify-center gap-6 text-sm text-white/60">
               <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>

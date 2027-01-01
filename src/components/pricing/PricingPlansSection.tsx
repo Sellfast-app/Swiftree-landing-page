@@ -188,7 +188,7 @@ const PlanCard = ({
       </div>
     </div>
 
-    <div className="flex flex-1 flex-col px-5 pb-5 pt-[19px]" style={{ background: plan.bottom }}>
+    <div data-dark-card className="flex flex-1 flex-col px-5 pb-5 pt-[19px]" style={{ background: plan.bottom }}>
       <p className={`text-[16px] leading-[26px] sm:text-[18px] ${plan.descClass}`}>{plan.desc}</p>
       <ul className="mb-3 mt-[13px] text-[15px] leading-[1.25] text-white sm:text-[18px] xl:mb-0">
         {plan.features.map((feature) => (
