@@ -31,16 +31,14 @@ const Header = () => {
 
   const pricingPlans = [
     {
-      name: "Starter",
-      price: "Free for 14 days",
-      description: "Professional features for 1 month",
-      features: ["WhatsApp Integration", "Product Catalog", "Order Management", "Basic Analytics"]
+      name: "Free Plan",
+      price: "₦0",
+      description: "No upfront subscription payment."
     },
     {
-      name: "Professional",
-      price: "₦5,000/month",
-      description: "Custom storefront for SMEs",
-      features: ["Custom Storefront", "Advanced Analytics", "Payment Integration", "Unlimited Products", "24/7 Support"]
+      name: "Premium Plan",
+      price: "From ₦15,000",
+      description: "₦5,000 per month, billed every 3, 6 or 12 months."
     }
   ];
 
@@ -123,7 +121,7 @@ const Header = () => {
                       rel="noopener noreferrer"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Start Free Trial
+                      Get started for free
                     </a>
                   </Button>
                 </div>

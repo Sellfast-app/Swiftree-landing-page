@@ -11,9 +11,8 @@ const PricingPlans = () => {
     monthly: {
       starter: {
         price: "Free",
-        billing: "free trial for 14 days",
+        billing: "No upfront subscription payment",
         features: [
-          "Professional features for 14 days",
           "WhatsApp Integration",
           "Product Catalog",
           "Order Management",
@@ -163,7 +162,7 @@ const PricingPlans = () => {
                 <CardHeader className="pb-4">
                   <CardTitle className="text-xl font-bold mb-2">Starter</CardTitle>
                   <CardDescription className="text-sm text-gray-600">
-                    For business still figuring things out. <span className="font-semibold text-gray-900">YES, IT'S FREE FOR 14 DAYS</span>, with the starter plan, you can get started selling anything on Swiftree for Free.
+                    For business still figuring things out. <span className="font-semibold text-gray-900">YES, IT'S FREE</span>, with the starter plan, you can get started selling anything on Swiftree for Free.
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -183,7 +182,7 @@ const PricingPlans = () => {
 
                   <a href="https://vendor.swiftree.app/signup" target="_blank" rel="noopener noreferrer">
                     <Button className="w-full bg-[#4FCA6A] hover:bg-[#3BA855] text-white py-6 rounded-xl text-base font-semibold">
-                      Start Free Trial
+                      Get started for free
                     </Button>
                   </a>
                 </CardContent>

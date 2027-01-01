@@ -152,15 +152,6 @@ const Login = () => {
             </div>
           )}
         </div>
-
-        {/* Free Trial Notice */}
-        <div className="mt-6 text-center">
-          <div className="inline-flex items-center px-4 py-2 bg-green-light/30 rounded-full">
-            <span className="text-sm font-medium text-green-dark">
-              🎉 Start with 2 months free - no credit card required
-            </span>
-          </div>
-        </div>
       </div>
     </div>
   );
