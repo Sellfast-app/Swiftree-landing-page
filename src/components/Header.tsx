@@ -66,8 +66,8 @@ const Header = () => {
   const pricingPlans = [
     {
       name: "Starter",
-      price: "Free for 14 days",
-      description: "Professional features for 14 days",
+      price: "Free",
+      description: "No upfront subscription payment.",
       features: ["WhatsApp Integration", "Product Catalog", "Order Management", "Basic Analytics"]
     },
     {
@@ -143,7 +143,7 @@ const Header = () => {
               asChild
             >
               <a href="https://vendor.swiftree.app/signup" target="_blank" rel="noopener noreferrer">
-                Start Free Trial <ArrowRight className="ml-2 h-4 w-4" />
+                Get started for free <ArrowRight className="ml-2 h-4 w-4" />
               </a> 
             </Button>
           </div>
@@ -230,7 +230,7 @@ const Header = () => {
                       rel="noopener noreferrer"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Start Free Trial
+                      Get started for free
                     </a>
                   </Button>
                 </div>

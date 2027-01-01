@@ -32,8 +32,8 @@ const Header = () => {
   const pricingPlans = [
     {
       name: "Starter",
-      price: "Free for 14 days",
-      description: "Professional features for 1 month",
+      price: "Free",
+      description: "No upfront subscription payment.",
       features: ["WhatsApp Integration", "Product Catalog", "Order Management", "Basic Analytics"]
     },
     {
@@ -123,7 +123,7 @@ const Header = () => {
                       rel="noopener noreferrer"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Start Free Trial
+                      Get started for free
                     </a>
                   </Button>
                 </div>
