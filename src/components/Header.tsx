@@ -18,11 +18,14 @@ const Header = () => {
   // Light backgrounds (home and about) use dark header text and the dark logo
   const isAboutPage = location.pathname === "/about";
   const isHome = location.pathname === "/";
+  const isPricingPage = location.pathname === "/pricing";
+  // These pages mix light and dark sections, so the header follows the one under it.
+  const followsSections = isHome || isPricingPage;
 
-  // On the home page the header turns white once the dark green story section scrolls under it.
-  const [overDark, setOverDark] = useState(false);
+  // The header turns white while a dark section is under it. Pricing opens on a dark hero.
+  const [overDark, setOverDark] = useState(isPricingPage);
   useEffect(() => {
-    if (!isHome) {
+    if (!followsSections) {
       setOverDark(false);
       return;
     }
@@ -42,7 +45,7 @@ const Header = () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [isHome]);
+  }, [followsSections, location.pathname]);
 
   // Lock background scroll for the mobile full-screen menu.
   useEffect(() => {
@@ -55,7 +58,7 @@ const Header = () => {
     };
   }, [isMenuOpen]);
 
-  const isLightPage = isAboutPage || (isHome && !overDark);
+  const isLightPage = isAboutPage || (followsSections && !overDark);
   
   // Text color classes based on page
   const textColorClass = isLightPage 
@@ -102,8 +105,8 @@ const Header = () => {
             {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center space-x-8">
             <a 
-                href="#pricing" 
-                className={`${textColorClass} ${hoverColorClass} transition-colors`}
+                href="/pricing" 
+                className={`${textColorClass} ${hoverColorClass} transition-colors ${isLightPage && isPricingPage ? 'font-semibold text-green-600' : ''}`}
               >
                 Pricing
               </a>
@@ -116,7 +119,7 @@ const Header = () => {
               </a> */}
               <a 
                 href="/about" 
-                className={`${textColorClass} ${hoverColorClass} transition-colors ${isLightPage ? 'font-semibold text-green-600' : ''}`}
+                className={`${textColorClass} ${hoverColorClass} transition-colors ${isLightPage && !isPricingPage ? 'font-semibold text-green-600' : ''}`}
               >
                 About
               </a>
@@ -214,7 +217,13 @@ const Header = () => {
                   Marketplace
                 </a> */}
                 <div className="px-3 py-2">
-                  <div className="text-base font-medium text-gray-900 mb-2">Pricing</div>
+                  <a
+                    href="/pricing"
+                    className="mb-2 block text-base font-medium text-gray-900 hover:text-green-600 transition-colors"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    Pricing
+                  </a>
                   {pricingPlans.map((plan) => (
                     <div key={plan.name} className="ml-4 mb-3 p-3 bg-gray-50 rounded-lg shadow-none">
                       <div className="font-medium text-gray-900">{plan.name}</div>
