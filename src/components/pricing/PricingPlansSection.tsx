@@ -283,10 +283,9 @@ const PricingPlansSection = () => {
         <div className="mx-auto mt-7 flex max-w-[520px] gap-1.5 rounded-[16px] bg-[#E6FFEC] p-1.5 min-[390px]:gap-2 min-[390px]:p-2">
           {tabs}
         </div>
-        {/* Premium comes first when stacked, so its price is in view while the tabs are tapped. */}
         <div className="mx-auto mt-6 grid max-w-[600px] gap-5 lg:max-w-none lg:grid-cols-2">
-          <PlanCard {...premium} className="lg:order-2" />
           <PlanCard {...free} />
+          <PlanCard {...premium} />
         </div>
       </div>
     </section>
