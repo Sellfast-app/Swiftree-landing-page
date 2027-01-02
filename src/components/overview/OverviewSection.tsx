@@ -309,7 +309,7 @@ const OverviewSection = () => {
   }, []);
 
   return (
-    <section className="relative" style={{ background: BG }}>
+    <section data-header-tone="orange" className="relative" style={{ background: BG }}>
       {/* Pinned stage with stacked, cross-fading panels */}
       <div
         ref={outerRef}

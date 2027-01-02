@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 
 export default {
 	darkMode: ["class"],
@@ -126,5 +127,9 @@ export default {
 			}
 		}
 	},
-	plugins: [require("tailwindcss-animate")],
+	plugins: [
+		require("tailwindcss-animate"),
+		// Phones held sideways.
+		plugin(({ addVariant }) => addVariant("short", "@media (max-height: 500px) and (max-width: 1023px)")),
+	],
 } satisfies Config;

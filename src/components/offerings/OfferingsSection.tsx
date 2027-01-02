@@ -665,7 +665,7 @@ const OfferingsSection = () => {
   };
 
   return (
-    <section data-dark-section className="relative" style={{ background: INTRO.bg }}>
+    <section data-header-tone="white-blue" data-dark-section className="relative" style={{ background: INTRO.bg }}>
       {/* Intro: normal block in the page flow. The page scrolls past it. */}
       <div className="hidden lg:block">
         <IntroPanel onOpen={openOffers} />

@@ -10,6 +10,21 @@ import {
   NavigationMenuTrigger,
 } from "@/components/ui/navigation-menu";
 
+/**
+ * Sign up button colours, following the menu button in the designs: white on
+ * green, orange and blue screens, and the screen's own accent everywhere else.
+ * A section picks one with data-header-tone.
+ */
+const BUTTON_TONES = {
+  green: "bg-[#005124] text-white hover:bg-[#005124]",
+  blue: "bg-[#00216A] text-white hover:bg-[#00216A]",
+  orange: "bg-[#EB9214] text-[#352000] hover:bg-[#EB9214]",
+  "white-green": "bg-white text-[#005124] hover:bg-white",
+  "white-brown": "bg-white text-[#352000] hover:bg-white",
+  "white-blue": "bg-white text-[#00216A] hover:bg-white",
+};
+type ButtonTone = keyof typeof BUTTON_TONES;
+
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isPricingOpen, setIsPricingOpen] = useState(false);
@@ -19,14 +34,18 @@ const Header = () => {
   const isAboutPage = location.pathname === "/about";
   const isHome = location.pathname === "/";
   const isPricingPage = location.pathname === "/pricing";
+  const isCareersPage = location.pathname === "/careers";
+  const isPrivacyPage = location.pathname === "/privacy";
   // These pages mix light and dark sections, so the header follows the one under it.
-  const followsSections = isHome || isPricingPage;
+  const followsSections = isHome || isPricingPage || isCareersPage || isPrivacyPage;
 
-  // The header turns white while a dark section is under it. Pricing opens on a dark hero.
-  const [overDark, setOverDark] = useState(isPricingPage);
+  // The header turns white while a dark section is under it. Pricing and careers open on a dark hero.
+  const [overDark, setOverDark] = useState(isPricingPage || isCareersPage);
+  const [sectionTone, setSectionTone] = useState<ButtonTone | null>(isCareersPage ? "white-brown" : null);
   useEffect(() => {
     if (!followsSections) {
       setOverDark(false);
+      setSectionTone(null);
       return;
     }
     const onScroll = () => {
@@ -44,11 +63,22 @@ const Header = () => {
         if (fillsWidth && r.top <= 32 && r.bottom > 32) dark = true;
       });
       setOverDark(dark);
+
+      let tone: ButtonTone | null = null;
+      document.querySelectorAll<HTMLElement>("[data-header-tone]").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.top <= 64 && r.bottom > 64) tone = el.dataset.headerTone as ButtonTone;
+      });
+      setSectionTone(tone);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    // Some sections change colour while pinned.
+    const observer = new MutationObserver(onScroll);
+    observer.observe(document.body, { subtree: true, attributeFilter: ["data-header-tone"] });
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
@@ -67,6 +97,8 @@ const Header = () => {
 
   const isLightPage = isAboutPage || (followsSections && !overDark);
   
+  const buttonTone = BUTTON_TONES[sectionTone ?? (isLightPage ? "green" : "white-green")];
+
   // Text color classes based on page
   const textColorClass = isLightPage 
     ? "text-gray-900"  // Dark text for about page
@@ -124,7 +156,7 @@ const Header = () => {
               </a> */}
               <a 
                 href="/about" 
-                className={`${textColorClass} ${hoverColorClass} transition-colors ${isLightPage && !isPricingPage ? 'font-semibold text-green-600' : ''}`}
+                className={`${textColorClass} ${hoverColorClass} transition-colors ${isLightPage && (isAboutPage || isHome) ? 'font-semibold text-green-600' : ''}`}
               >
                 About
               </a>
@@ -155,11 +187,11 @@ const Header = () => {
               </a>
             </Button>
             <Button 
-              className={`bg-[#206730] hover:opacity-90 transition-opacity ${isLightPage ? 'shadow-none' : 'shadow-lg'}`}
+              className={`${buttonTone} shadow-none transition-[background-color,color,opacity] duration-300 hover:opacity-90`}
               asChild
             >
               <a href="https://vendor.swiftree.app/signup" target="_blank" rel="noopener noreferrer">
-                Get started for free <ArrowRight className="ml-2 h-4 w-4" />
+                Sign up <ArrowRight className="ml-2 h-4 w-4" />
               </a> 
             </Button>
           </div>
@@ -253,7 +285,7 @@ const Header = () => {
                     </a>
                   </Button>
                   <Button 
-                    className="w-full bg-[#206730] hover:opacity-90 transition-opacity shadow-none" 
+                    className="w-full bg-[#005124] hover:opacity-90 transition-opacity shadow-none" 
                     asChild
                   >
                     <a 
@@ -262,7 +294,7 @@ const Header = () => {
                       rel="noopener noreferrer"
                       onClick={() => setIsMenuOpen(false)}
                     >
-                      Get started for free
+                      Sign up
                     </a>
                   </Button>
                 </div>

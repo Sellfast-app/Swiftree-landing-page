@@ -695,6 +695,10 @@ const DiscoverSection = () => {
           el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
           el.style.visibility = opacity > 0.001 ? "visible" : "hidden";
           el.style.pointerEvents = opacity > 0.5 ? "auto" : "none";
+          if (opacity > 0.5 && outer.parentElement) {
+            const tone = PANEL_KINDS[i] === "sleep" ? "green" : "blue";
+            if (outer.parentElement.dataset.headerTone !== tone) outer.parentElement.dataset.headerTone = tone;
+          }
         }
       }
 
@@ -706,7 +710,7 @@ const DiscoverSection = () => {
   }, []);
 
   return (
-    <section className="relative" style={{ background: GREEN_BG }}>
+    <section data-header-tone="blue" className="relative" style={{ background: GREEN_BG }}>
       {/* Pinned stage with stacked, cross-fading panels */}
       <div
         ref={outerRef}

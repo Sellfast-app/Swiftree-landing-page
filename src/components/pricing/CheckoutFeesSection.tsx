@@ -250,7 +250,7 @@ const MobileFees = () => (
     <p className="mx-auto mt-[1.4svh] max-w-[600px] text-center text-[#756B5C]" style={MOBILE_TEXT}>
       {FEES_TEXT}
     </p>
-    <div className="mx-auto mt-[2.4svh] flex min-h-0 w-full max-w-[600px] flex-1 flex-col gap-[1.4svh]">
+    <div className="mx-auto mt-[2.4svh] flex min-h-0 w-full max-w-[600px] flex-1 flex-col gap-[1.4svh] short:!max-w-none short:!flex-row short:!gap-3">
       {FEES.map((f) => (
         <div
           key={f.label}
@@ -261,7 +261,7 @@ const MobileFees = () => (
             src={f.art}
             alt=""
             draggable={false}
-            className="pointer-events-none absolute bottom-0 right-0 h-[88%] w-auto max-w-none select-none"
+            className="pointer-events-none absolute bottom-0 right-0 h-[88%] w-auto short:!h-[58%] max-w-none select-none"
           />
           <div className="absolute inset-y-0 left-4 flex flex-col justify-between py-[clamp(6px,1.5svh,18px)] sm:left-5">
             <h3 className="flex items-center gap-2.5 text-[clamp(14.5px,2.1svh,20px)] font-medium leading-[1.25]">
@@ -317,8 +317,8 @@ const MobileSteps = ({ refs }: { refs: StepRefs }) => (
             className="absolute inset-0"
             style={{ background: INK, opacity: i === 0 ? 1 : 0 }}
           >
-            <div className="absolute inset-x-[8px] bottom-[8px] flex h-[clamp(64px,24vw,150px)] items-center justify-center overflow-hidden rounded-[clamp(20px,6.4vw,44px)] bg-[#493619]">
-              <span className="text-[clamp(46px,17vw,112px)] font-bold leading-none tracking-[-0.07em] text-white">0{i + 1}</span>
+            <div className="absolute inset-x-[8px] bottom-[8px] flex h-[clamp(64px,24vw,150px)] items-center short:!h-[calc(100%-16px)] justify-center overflow-hidden rounded-[clamp(20px,6.4vw,44px)] bg-[#493619]">
+              <span className="text-[clamp(46px,17vw,112px)] short:!text-[60px] font-bold leading-none tracking-[-0.07em] text-white">0{i + 1}</span>
             </div>
           </div>
         </div>
@@ -488,6 +488,7 @@ const CheckoutFeesSection = () => {
   return (
     <section
       ref={outerRef}
+      data-header-tone="orange"
       className="relative"
       style={{ background: BG, height: `calc(100vh + ${TOTAL * (isDesktop ? UNIT_VH : UNIT_VH_MOBILE)}vh)` }}
     >

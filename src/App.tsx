@@ -10,6 +10,7 @@ import AboutPage from "./pages/About";
 import StorefrontRedirect from "./pages/StorefrontRedirects";
 import PrivacyPage from "./pages/Privacy";
 import PricingPage from "./pages/Pricing";
+import CareersPage from "./pages/Careers";
 import SalesPage from "./pages/Sales";
 import Marketplace from "./pages/Marketplace";
 import NewYearConfetti from "@/components/NewYearConfetti";
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/login" element={<Login />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/pricing" element={<PricingPage />} />
+          <Route path="/careers" element={<CareersPage />} />
           <Route path="/privacy" element={<PrivacyPage/>} />
           <Route path="/growth" element={<SalesPage/>} />
           <Route path="/marketplace" element={<Marketplace />} />

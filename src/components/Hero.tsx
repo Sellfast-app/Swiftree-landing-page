@@ -163,7 +163,7 @@ const Hero = () => {
                 <span className="flex w-[46px] shrink-0 items-center sm:w-[62px] justify-center border-r border-[#E6E6E6]">
                   <CameraIcon className="h-6 w-6" />
                 </span>
-                <span className="flex flex-1 items-center justify-center whitespace-nowrap px-2 sm:px-5">Book a Demo</span>
+                <span className="flex flex-1 items-center justify-center whitespace-nowrap px-2 max-[379px]:px-1 max-[379px]:text-[15px] sm:px-5">Book a Demo</span>
               </button>
             </div>
           </div>

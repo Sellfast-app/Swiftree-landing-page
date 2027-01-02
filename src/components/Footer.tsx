@@ -100,7 +100,7 @@ const Footer = () => {
                 <ul className="space-y-3 text-sm text-white/60">
                   <li><a href="/about" className="hover:text-white transition-colors">About Us</a></li>
                   <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
-                  <li><a href="#" className="hover:text-white transition-colors">Careers</a></li>
+                  <li><a href="/careers" className="hover:text-white transition-colors">Careers</a></li>
                   <li><a href="#" className="hover:text-white transition-colors">Press</a></li>
                 </ul>
               </div>
@@ -121,7 +121,7 @@ const Footer = () => {
                 <ul className="space-y-3 text-sm text-white/60">
                   <li className="hover:text-white transition-colors">Lagos, Nigeria</li>
                   <li><a href="tel:+2342013309477" className="hover:text-white transition-colors">+234 201 330 9477</a></li>
-                  <li><a href="mailto:support@swiftree.app" className="hover:text-white transition-colors">support@swiftree.app</a></li>
+                  <li><a href="mailto:support@swiftree.app" className="max-[359px]:text-[12px] max-[359px]:tracking-tight hover:text-white transition-colors">support@swiftree.app</a></li>
                 </ul>
               </div>
             </div>
