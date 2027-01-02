@@ -123,7 +123,7 @@ const CATEGORIES: Category[] = [
     btnFrom: "#1345B8",
     btnTo: "#0637A6",
     btnBorder: "#2256CB",
-    para: ["Bring menus, orders and hungry", "customers together."],
+    para: ["Sell tickets, manage bookings", "and bring people together."],
     titleLines: ["Tickets &", "Experiences"],
     btn: { x: 116, y: 721, w: 256, h: 81 },
     phone: { src: "/offerings/phone-tickets.svg", top: 240 },
